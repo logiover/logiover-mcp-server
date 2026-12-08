@@ -1,0 +1,16 @@
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    required:
+      - rapidApiKey
+    properties:
+      rapidApiKey:
+        type: string
+        description: Your free or paid RapidAPI key (subscribe at https://rapidapi.com/user/logiover).
+  commandFunction: |-
+    (config) => ({
+      command: 'node',
+      args: ['dist/index.js'],
+      env: { RAPIDAPI_KEY: config.rapidApiKey }
+    })
