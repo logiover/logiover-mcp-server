@@ -1,7 +1,7 @@
 {
   "name": "@logiover/mcp-server",
-  "version": "1.0.0",
-  "description": "Model Context Protocol (MCP) server for 10 real-time Logiover REST APIs on RapidAPI (YouTube Transcript, URL to LLM Markdown, Google SERP, Shopify Spy, Amazon, Google Maps, Company Enricher, Disposable Email Validator, PDF Extractor, Remote Tech Jobs).",
+  "version": "1.1.0",
+  "description": "Model Context Protocol (MCP) server for 20 real-time Logiover REST APIs on RapidAPI (YouTube Transcript, URL to LLM Markdown, Google SERP, Shopify Spy, Amazon, Google Maps, Company Enricher, Disposable Email Validator, PDF Extractor, Remote Tech Jobs, SEC EDGAR XBRL, SSL/DNS Security, Academic Papers & ArXiv, npm/PyPI OSV CVE Scanner, EU VAT & GLEIF LEI, Podcast RSS JSON).",
   "type": "module",
   "bin": {
     "logiover-mcp-server": "./dist/index.js"
