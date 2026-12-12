@@ -325,5 +325,115 @@ server.tool(
     )
 );
 
+// 21. Live Stock Market Quote & OHLCV
+server.tool(
+  'stock_quote',
+  'Fetch live US or global stock market quote, price change, volume, and market cap for any ticker.',
+  { symbol: z.string().min(1).describe('Stock ticker symbol (e.g. AAPL, NVDA, MSFT)') },
+  async ({ symbol }) =>
+    callRapidApi('stock-market-quotes-ohlcv-history-screener-api.p.rapidapi.com', `/quote?symbol=${encodeURIComponent(symbol)}`)
+);
+
+// 22. Live Forex Currency Converter (160+ Currencies)
+server.tool(
+  'forex_convert',
+  'Convert amounts across 160+ world currencies using live open FX and ECB reference rates.',
+  {
+    from: z.string().length(3).describe('Source 3-letter ISO currency code (e.g. USD)'),
+    to: z.string().length(3).describe('Target 3-letter ISO currency code (e.g. EUR)'),
+    amount: z.number().positive().optional().default(100),
+  },
+  async ({ from, to, amount }) =>
+    callRapidApi(
+      'live-forex-exchange-rates-currency-converter-api.p.rapidapi.com',
+      `/convert?from=${encodeURIComponent(from)}&to=${encodeURIComponent(to)}&amount=${amount}`
+    )
+);
+
+// 23. Global Weather & Air Quality by City
+server.tool(
+  'weather_current',
+  'Get live current weather conditions for any city name worldwide using commercially licensed MET Norway data.',
+  {
+    city: z.string().min(2).describe('City name (e.g. London, Tokyo, Istanbul)'),
+    units: z.enum(['metric', 'imperial']).optional().default('metric'),
+  },
+  async ({ city, units }) =>
+    callRapidApi('global-weather-forecast-air-quality-api.p.rapidapi.com', `/current?city=${encodeURIComponent(city)}&units=${units}`)
+);
+
+// 24. IP Geolocation, ASN & Threat Intelligence
+server.tool(
+  'ip_threat_lookup',
+  'Geo-locate an IP address and inspect ASN routing, Tor exit status, Spamhaus DROP, and threat risk score.',
+  { ip: z.string().min(7).describe('IPv4 or IPv6 address (e.g. 8.8.8.8)') },
+  async ({ ip }) =>
+    callRapidApi('ip-geolocation-asn-vpn-threat-intelligence-api.p.rapidapi.com', `/lookup?ip=${encodeURIComponent(ip)}`)
+);
+
+// 25. International IBAN Mod-97 & Bank Validator
+server.tool(
+  'validate_iban',
+  'Validate an international IBAN across 75+ countries with ISO 13616 Mod-97 checksum and bank/BIC resolution.',
+  { iban: z.string().min(10).describe('International Bank Account Number (e.g. DE89370400440532013000)') },
+  async ({ iban }) =>
+    callRapidApi('iban-bic-swift-credit-card-bin-validator-api.p.rapidapi.com', `/iban/validate?iban=${encodeURIComponent(iban)}`)
+);
+
+// 26. US FDA Drug Prescribing Labels & Safety Recalls
+server.tool(
+  'fda_drug_labels',
+  'Search official US FDA drug prescribing labels, active ingredients, and warnings in clean JSON.',
+  {
+    q: z.string().min(2).describe('Drug brand or generic name (e.g. ibuprofen, amoxicillin)'),
+    limit: z.number().int().min(1).max(10).optional().default(3),
+  },
+  async ({ q, limit }) =>
+    callRapidApi('fda-drugs-ndc-safety-recalls-api.p.rapidapi.com', `/drug/label?q=${encodeURIComponent(q)}&limit=${limit}`)
+);
+
+// 27. World Bank Country GDP & Macro Indicators
+server.tool(
+  'world_bank_gdp',
+  'Query official World Bank Open Data v2 GDP, inflation, population, or unemployment time-series for any country.',
+  {
+    country: z.string().min(2).max(3).describe('ISO-2 or ISO-3 country code (e.g. US, DE, TR)'),
+    indicator: z.enum(['gdp', 'gdp_per_capita', 'inflation', 'population', 'unemployment']).optional().default('gdp'),
+    years: z.number().int().min(1).max(20).optional().default(5),
+  },
+  async ({ country, indicator, years }) =>
+    callRapidApi(
+      'world-bank-countries-gdp-macro-data-api.p.rapidapi.com',
+      `/indicators?country=${encodeURIComponent(country)}&indicator=${indicator}&years=${years}`
+    )
+);
+
+// 28. US DOT NHTSA Vehicle VIN Decoder
+server.tool(
+  'decode_vehicle_vin',
+  'Decode any 17-character vehicle VIN into make, model, year, trim, engine, and plant specs using US DOT NHTSA data.',
+  { vin: z.string().length(17).describe('17-character Vehicle Identification Number') },
+  async ({ vin }) =>
+    callRapidApi('vehicle-vin-decoder-models-recalls-api.p.rapidapi.com', `/vin/decode?vin=${encodeURIComponent(vin)}`)
+);
+
+// 29. Live Aviation METAR Station Weather (NOAA)
+server.tool(
+  'aviation_metar',
+  'Fetch live parsed NOAA Aviation Weather Center METAR observation and flight category for an ICAO station.',
+  { station: z.string().min(3).max(4).describe('4-letter ICAO station code (e.g. KJFK, EGLL, LTFM)') },
+  async ({ station }) =>
+    callRapidApi('airports-directory-live-metar-taf-api.p.rapidapi.com', `/metar?station=${encodeURIComponent(station)}`)
+);
+
+// 30. English Dictionary & Edge NLP Definitions
+server.tool(
+  'english_dictionary_define',
+  'Fetch English dictionary definitions, phonetics, and parts of speech for any word.',
+  { word: z.string().min(1).describe('English word to define (e.g. serendipity)') },
+  async ({ word }) =>
+    callRapidApi('english-dictionary-thesaurus-text-nlp-api.p.rapidapi.com', `/define?word=${encodeURIComponent(word)}`)
+);
+
 const transport = new StdioServerTransport();
 await server.connect(transport);

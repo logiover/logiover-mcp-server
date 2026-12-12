@@ -1,21 +1,21 @@
-# Logiover MCP Server — 20 Real-Time Web Data Tools for Claude, Cursor & Windsurf
+# Logiover MCP Server — 30 Real-Time Web & Open-Data Tools for Claude, Cursor & Windsurf
 
-Give your AI agents sub-second access to 20 edge-cached JSON REST APIs across Logiover's **30-API RapidAPI Fleet** (free BASIC tier on every API, Zero-500 JSON envelope) with zero headless browser or proxy maintenance.
+Give your AI agents sub-second access to 30 edge-cached JSON REST endpoints across Logiover's **43-API RapidAPI Fleet** & **API.market Store** (free tier on every listing, fair HTTP 200/400/404/503 status codes) with zero headless browser or proxy maintenance.
 
-- **Free RapidAPI Keys ($0 BASIC Tier on All 30 APIs):** https://rapidapi.com/user/logiover
+- **Free RapidAPI Keys ($0 BASIC Tier on All 43 APIs):** https://rapidapi.com/user/logiover
+- **API.market Storefront (Free Trial + PAYG):** https://api.market/store/logiover
 - **Full OpenAPI Docs & n8n Templates:** https://logiover.com/apis/
 - **Machine-Readable Catalog (`llms.txt`):** https://logiover.com/llms.txt
 
-## Included MCP Tools (20)
+## Included MCP Tools (30)
 
 | Tool | Description | RapidAPI Hub |
 |---|---|---|
 | `url_to_markdown` | Convert any URL to clean LLM Markdown for RAG | [Subscribe Free](https://rapidapi.com/logiover/api/web-page-to-clean-llm-markdown-api) |
 | `youtube_transcript` | Timestamped YouTube transcripts & captions (no v3 quota) | [Subscribe Free](https://rapidapi.com/logiover/api/youtube-transcript-chapters-video-data) |
-| `google_serp_search` | Live Google SERP, PAA & AI Overview | [Subscribe Free](https://rapidapi.com/logiover/api/google-serp-ai-overview-real-time-scraper) |
+| `google_serp_search` | Live Web Search SERP, News & Open Images | [Subscribe Free](https://rapidapi.com/logiover/api/google-serp-ai-overview-real-time-scraper) |
 | `shopify_bestsellers` | Competitor Shopify best sellers, SKU pricing & stock | [Subscribe Free](https://rapidapi.com/logiover/api/shopify-store-spy-best-sellers-tracker) |
-| `amazon_product_details` | Real-time Amazon ASIN BuyBox prices & ratings | [Subscribe Free](https://rapidapi.com/logiover/api/real-time-amazon-product-offers-reviews) |
-| `google_maps_search` | Local business discovery, websites & ratings | [Subscribe Free](https://rapidapi.com/logiover/api/google-maps-local-business-reviews-scraper1) |
+| `amazon_product_details` | Real-time Amazon ASIN BuyBox prices & offers | [Subscribe Free](https://rapidapi.com/logiover/api/real-time-amazon-product-offers-reviews) |
 | `company_enrich_domain` | Company domain to public emails & social profiles | [Subscribe Free](https://rapidapi.com/logiover/api/company-domain-to-email-socials-finder) |
 | `validate_email_mx_rdap` | Disposable email, live MX & RDAP domain age check | [Subscribe Free](https://rapidapi.com/logiover/api/disposable-email-domain-age-mx-validator) |
 | `extract_pdf_text` | Remote PDF URL to structured text & tables | [Subscribe Free](https://rapidapi.com/logiover/api/pdf-table-structured-text-extractor-api) |
@@ -30,6 +30,16 @@ Give your AI agents sub-second access to 20 edge-cached JSON REST APIs across Lo
 | `validate_eu_vat` | Live EU VIES VAT number verification | [Subscribe Free](https://rapidapi.com/logiover/api/global-lei-company-registry-eu-vat-validator-api) |
 | `search_gleif_lei` | Official GLEIF LEI global legal entity search | [Subscribe Free](https://rapidapi.com/logiover/api/global-lei-company-registry-eu-vat-validator-api) |
 | `parse_rss_feed_json` | Convert any RSS 2.0 / Atom XML feed to clean JSON | [Subscribe Free](https://rapidapi.com/logiover/api/podcast-directory-episodes-rss-feed-json-api) |
+| `stock_quote` | Live US & global stock quotes and market cap | [Subscribe Free](https://rapidapi.com/logiover/api/stock-market-quotes-ohlcv-history-screener-api) |
+| `forex_convert` | Convert 160+ world currencies + ECB FX rates | [Subscribe Free](https://rapidapi.com/logiover/api/live-forex-exchange-rates-currency-converter-api) |
+| `weather_current` | Global weather by city name (MET Norway CC BY 4.0) | [Subscribe Free](https://rapidapi.com/logiover/api/global-weather-forecast-air-quality-api) |
+| `ip_threat_lookup` | IP geolocation, ASN, Tor exit & Spamhaus DROP score | [Subscribe Free](https://rapidapi.com/logiover/api/ip-geolocation-asn-vpn-threat-intelligence-api) |
+| `validate_iban` | International IBAN Mod-97 (75+ countries) & bank BIC | [Subscribe Free](https://rapidapi.com/logiover/api/iban-bic-swift-credit-card-bin-validator-api) |
+| `fda_drug_labels` | Official US openFDA drug prescribing labels & NDC | [Subscribe Free](https://rapidapi.com/logiover/api/fda-drugs-ndc-safety-recalls-api) |
+| `world_bank_gdp` | World Bank v2 country GDP, inflation & macro series | [Subscribe Free](https://rapidapi.com/logiover/api/world-bank-countries-gdp-macro-data-api) |
+| `decode_vehicle_vin` | US DOT NHTSA 17-char vehicle VIN decoder & specs | [Subscribe Free](https://rapidapi.com/logiover/api/vehicle-vin-decoder-models-recalls-api) |
+| `aviation_metar` | Live parsed NOAA METAR aviation weather by ICAO | [Subscribe Free](https://rapidapi.com/logiover/api/airports-directory-live-metar-taf-api) |
+| `english_dictionary_define` | English dictionary definitions & phonetics | [Subscribe Free](https://rapidapi.com/logiover/api/english-dictionary-thesaurus-text-nlp-api) |
 
 ## Quick Setup (Claude Desktop / Cursor / Windsurf)
 
