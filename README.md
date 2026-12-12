@@ -1,13 +1,13 @@
-# Logiover MCP Server — 30 Real-Time Web & Open-Data Tools for Claude, Cursor & Windsurf
+# Logiover MCP Server — 35 Real-Time Web & Open-Data Tools for Claude, Cursor & Windsurf
 
-Give your AI agents sub-second access to 30 edge-cached JSON REST endpoints across Logiover's **43-API RapidAPI Fleet** & **API.market Store** (free tier on every listing, fair HTTP 200/400/404/503 status codes) with zero headless browser or proxy maintenance.
+Give your AI agents sub-second access to 35 edge-cached JSON REST endpoints across Logiover's **48-API RapidAPI Fleet** & **API.market Store** (free tier on every listing, fair HTTP 200/400/404/503 status codes) with zero headless browser or proxy maintenance.
 
-- **Free RapidAPI Keys ($0 BASIC Tier on All 43 APIs):** https://rapidapi.com/user/logiover
+- **Free RapidAPI Keys ($0 BASIC Tier on All 48 APIs):** https://rapidapi.com/user/logiover
 - **API.market Storefront (Free Trial + PAYG):** https://api.market/store/logiover
 - **Full OpenAPI Docs & n8n Templates:** https://logiover.com/apis/
 - **Machine-Readable Catalog (`llms.txt`):** https://logiover.com/llms.txt
 
-## Included MCP Tools (30)
+## Included MCP Tools (35)
 
 | Tool | Description | RapidAPI Hub |
 |---|---|---|
@@ -40,6 +40,11 @@ Give your AI agents sub-second access to 30 edge-cached JSON REST endpoints acro
 | `decode_vehicle_vin` | US DOT NHTSA 17-char vehicle VIN decoder & specs | [Subscribe Free](https://rapidapi.com/logiover/api/vehicle-vin-decoder-models-recalls-api) |
 | `aviation_metar` | Live parsed NOAA METAR aviation weather by ICAO | [Subscribe Free](https://rapidapi.com/logiover/api/airports-directory-live-metar-taf-api) |
 | `english_dictionary_define` | English dictionary definitions & phonetics | [Subscribe Free](https://rapidapi.com/logiover/api/english-dictionary-thesaurus-text-nlp-api) |
+| `postal_zip_lookup` | Global postal code & U.S. ZIP geocoder + timezone | [Subscribe Free](https://rapidapi.com/logiover/api/global-postal-code-us-zip-distance-geocoder-api) |
+| `clinical_trials_search` | Official NIH ClinicalTrials.gov v2 studies & sponsors | [Subscribe Free](https://rapidapi.com/logiover/api/clinicaltrials-gov-studies-phases-sponsors-api) |
+| `usgs_earthquakes_live` | Live USGS earthquakes, NASA EONET & NOAA space weather | [Subscribe Free](https://rapidapi.com/logiover/api/global-earthquakes-natural-events-space-weather-api) |
+| `wikipedia_summary` | Multilingual Wikipedia summaries & Wikidata QIDs | [Subscribe Free](https://rapidapi.com/logiover/api/wikipedia-summaries-wikidata-knowledge-graph-api) |
+| `federal_register_search` | U.S. Federal Register rules & Executive Orders | [Subscribe Free](https://rapidapi.com/logiover/api/us-federal-register-executive-orders-agency-rules-api) |
 
 ## Quick Setup (Claude Desktop / Cursor / Windsurf)
 

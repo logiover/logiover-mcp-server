@@ -40,7 +40,7 @@ async function callRapidApi(host: string, pathAndQuery: string, options?: { meth
 
 const server = new McpServer({
   name: 'logiover-mcp-server',
-  version: '1.1.0',
+  version: '1.3.0',
 });
 
 // 1. Web Page to Clean LLM Markdown
@@ -433,6 +433,85 @@ server.tool(
   { word: z.string().min(1).describe('English word to define (e.g. serendipity)') },
   async ({ word }) =>
     callRapidApi('english-dictionary-thesaurus-text-nlp-api.p.rapidapi.com', `/define?word=${encodeURIComponent(word)}`)
+);
+
+// 31. Global Postal Code & US ZIP Geocoder
+server.tool(
+  'postal_zip_lookup',
+  'Resolve any international postal code (60+ countries) or U.S. ZIP code into city, state, coordinates, and IANA timezone.',
+  {
+    country: z.string().length(2).optional().default('US').describe('2-letter ISO country code (e.g. US, DE, GB, FR)'),
+    code: z.string().min(2).describe('Postal code or U.S. ZIP code (e.g. 90210, 10115, SW1A 1AA)'),
+  },
+  async ({ country, code }) =>
+    callRapidApi(
+      'global-postal-code-us-zip-distance-geocoder-api.p.rapidapi.com',
+      country.toUpperCase() === 'US'
+        ? `/us/zip?zip=${encodeURIComponent(code)}`
+        : `/lookup?country=${encodeURIComponent(country)}&code=${encodeURIComponent(code)}`
+    )
+);
+
+// 32. NIH ClinicalTrials.gov v2 Study Search
+server.tool(
+  'clinical_trials_search',
+  'Search official U.S. NIH ClinicalTrials.gov v2 studies by medical condition and recruitment status.',
+  {
+    condition: z.string().min(2).describe('Disease or medical condition (e.g. diabetes, oncology, obesity)'),
+    status: z.string().optional().default('RECRUITING').describe('Study status (e.g. RECRUITING, COMPLETED)'),
+    limit: z.number().int().min(1).max(20).optional().default(5),
+  },
+  async ({ condition, status, limit }) =>
+    callRapidApi(
+      'clinicaltrials-gov-studies-phases-sponsors-api.p.rapidapi.com',
+      `/search?condition=${encodeURIComponent(condition)}&status=${encodeURIComponent(status)}&limit=${limit}`
+    )
+);
+
+// 33. Live USGS Earthquakes & Natural Hazards
+server.tool(
+  'usgs_earthquakes_live',
+  'Fetch live global USGS earthquakes filtered by minimum magnitude and recent lookback days.',
+  {
+    min_magnitude: z.number().min(1).max(9).optional().default(4.5),
+    days: z.number().int().min(1).max(30).optional().default(7),
+    limit: z.number().int().min(1).max(25).optional().default(10),
+  },
+  async ({ min_magnitude, days, limit }) =>
+    callRapidApi(
+      'global-earthquakes-natural-events-space-weather-api.p.rapidapi.com',
+      `/earthquakes?min_magnitude=${min_magnitude}&days=${days}&limit=${limit}`
+    )
+);
+
+// 34. Wikipedia Summary & Wikidata Knowledge Graph
+server.tool(
+  'wikipedia_summary',
+  'Fetch clean multilingual Wikipedia summaries, extract text, and Wikidata QID for RAG grounding.',
+  {
+    title: z.string().min(1).describe('Topic or article title (e.g. Cloudflare, Artificial intelligence)'),
+    lang: z.string().min(2).max(5).optional().default('en'),
+  },
+  async ({ title, lang }) =>
+    callRapidApi(
+      'wikipedia-summaries-wikidata-knowledge-graph-api.p.rapidapi.com',
+      `/summary?title=${encodeURIComponent(title)}&lang=${encodeURIComponent(lang)}`
+    )
+);
+
+// 35. US Federal Register Regulations & Executive Orders
+server.tool(
+  'federal_register_search',
+  'Search official U.S. Federal Register rules, proposed regulations, agency notices, and Presidential Executive Orders.',
+  {
+    q: z.string().min(2).describe('Search keyword (e.g. artificial intelligence, cybersecurity, healthcare)'),
+    limit: z.number().int().min(1).max(20).optional().default(5),
+  },
+  async ({ q, limit }) =>
+    callRapidApi(
+      'us-federal-register-executive-orders-agency-rules-api.p.rapidapi.com',
+      `/documents?q=${encodeURIComponent(q)}&type=ALL&limit=${limit}`
+    )
 );
 
 const transport = new StdioServerTransport();
