@@ -514,5 +514,85 @@ server.tool(
     )
 );
 
+// 36. US Treasury National Debt & IRS Exchange Rates
+server.tool(
+  'us_treasury_debt_and_rates',
+  'Fetch official U.S. Treasury daily National Debt to the Penny or IRS reporting foreign exchange rates.',
+  {
+    mode: z.enum(['debt', 'interest-rates', 'exchange-rates', 'budget']).optional().default('debt'),
+    q: z.string().optional().describe('Optional country/currency filter for exchange-rates (e.g. Euro, Japan)'),
+  },
+  async ({ mode, q }) => {
+    const path =
+      mode === 'exchange-rates'
+        ? `/exchange-rates?q=${encodeURIComponent(q || 'Euro')}&limit=5`
+        : mode === 'interest-rates'
+          ? '/interest-rates?security_type=Marketable&limit=10'
+          : mode === 'budget'
+            ? '/budget?months=6'
+            : '/debt?days=5';
+    return callRapidApi('us-treasury-debt-interest-rates-irs-fx-api.p.rapidapi.com', path);
+  }
+);
+
+// 37. CISA KEV, FIRST EPSS & MITRE CVE Threat Intelligence
+server.tool(
+  'cve_cisa_kev_epss_triage',
+  'Enrich a CVE ID with MITRE CVE 5.1 details, live FIRST.org EPSS 30-day exploit probability, and CISA KEV active exploitation status.',
+  {
+    cve_id: z.string().min(9).describe('Official CVE identifier (e.g. CVE-2021-44228, CVE-2024-3094)'),
+  },
+  async ({ cve_id }) =>
+    callRapidApi(
+      'cisa-kev-epss-exploit-score-cve-threat-intel-api.p.rapidapi.com',
+      `/cve?cve_id=${encodeURIComponent(cve_id)}`
+    )
+);
+
+// 38. USASpending Federal Contracts & Grants
+server.tool(
+  'usaspending_federal_contracts',
+  'Search official USASpending.gov U.S. federal contracts or grants by keyword sorted by largest award amount.',
+  {
+    q: z.string().min(2).describe('Award keyword (e.g. artificial intelligence, cybersecurity, cloud)'),
+    award_type: z.enum(['contracts', 'grants', 'idvs']).optional().default('contracts'),
+    limit: z.number().int().min(1).max(20).optional().default(5),
+  },
+  async ({ q, award_type, limit }) =>
+    callRapidApi(
+      'us-federal-contracts-grants-spending-api.p.rapidapi.com',
+      `/awards?q=${encodeURIComponent(q)}&award_type=${award_type}&limit=${limit}`
+    )
+);
+
+// 39. Global Universities & Academic .edu Domain Verification (ROR CC0)
+server.tool(
+  'verify_university_edu_domain',
+  'Verify any student email or academic domain (e.g. mit.edu, ox.ac.uk) against 115,000+ ROR global universities.',
+  {
+    domain: z.string().min(4).describe('University domain or email address (e.g. mit.edu, student@ox.ac.uk)'),
+  },
+  async ({ domain }) =>
+    callRapidApi(
+      'global-universities-research-institutions-api.p.rapidapi.com',
+      `/by-domain?domain=${encodeURIComponent(domain)}`
+    )
+);
+
+// 40. TV Shows, Episodes, Cast & Broadcast Schedule
+server.tool(
+  'search_tv_shows_metadata',
+  'Search global TV series with ratings, IMDb/TVDB IDs, genres, networks, posters, and clean plain-text summaries.',
+  {
+    q: z.string().min(1).describe('TV show title (e.g. Breaking Bad, Severance)'),
+    limit: z.number().int().min(1).max(15).optional().default(5),
+  },
+  async ({ q, limit }) =>
+    callRapidApi(
+      'tv-shows-episodes-cast-broadcast-schedule-api.p.rapidapi.com',
+      `/search?q=${encodeURIComponent(q)}&limit=${limit}`
+    )
+);
+
 const transport = new StdioServerTransport();
 await server.connect(transport);

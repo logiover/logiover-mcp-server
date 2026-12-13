@@ -1,13 +1,13 @@
-# Logiover MCP Server — 35 Real-Time Web & Open-Data Tools for Claude, Cursor & Windsurf
+# Logiover MCP Server — 40 Real-Time Web & Open-Data Tools for Claude, Cursor & Windsurf
 
-Give your AI agents sub-second access to 35 edge-cached JSON REST endpoints across Logiover's **48-API RapidAPI Fleet** & **API.market Store** (free tier on every listing, fair HTTP 200/400/404/503 status codes) with zero headless browser or proxy maintenance.
+Give your AI agents sub-second access to 40 edge-cached JSON REST endpoints across Logiover's **53-API RapidAPI Fleet**, **API.market Store (39+ Approved)** & **Zyla API Hub (60 Live Listings)** (free tier on every listing, fair HTTP 200/400/404/503 status codes) with zero headless browser or proxy maintenance.
 
-- **Free RapidAPI Keys ($0 BASIC Tier on All 48 APIs):** https://rapidapi.com/user/logiover
+- **Free RapidAPI Keys ($0 BASIC Tier on All 53 APIs):** https://rapidapi.com/user/logiover
 - **API.market Storefront (Free Trial + PAYG):** https://api.market/store/logiover
 - **Full OpenAPI Docs & n8n Templates:** https://logiover.com/apis/
 - **Machine-Readable Catalog (`llms.txt`):** https://logiover.com/llms.txt
 
-## Included MCP Tools (35)
+## Included MCP Tools (40)
 
 | Tool | Description | RapidAPI Hub |
 |---|---|---|
@@ -45,6 +45,11 @@ Give your AI agents sub-second access to 35 edge-cached JSON REST endpoints acro
 | `usgs_earthquakes_live` | Live USGS earthquakes, NASA EONET & NOAA space weather | [Subscribe Free](https://rapidapi.com/logiover/api/global-earthquakes-natural-events-space-weather-api) |
 | `wikipedia_summary` | Multilingual Wikipedia summaries & Wikidata QIDs | [Subscribe Free](https://rapidapi.com/logiover/api/wikipedia-summaries-wikidata-knowledge-graph-api) |
 | `federal_register_search` | U.S. Federal Register rules & Executive Orders | [Subscribe Free](https://rapidapi.com/logiover/api/us-federal-register-executive-orders-agency-rules-api) |
+| `us_treasury_debt_and_rates` | U.S. Treasury National Debt, Yields & IRS FX Rates | [Subscribe Free](https://rapidapi.com/logiover/api/us-treasury-debt-interest-rates-irs-fx-api) |
+| `cve_cisa_kev_epss_triage` | MITRE CVE 5.1 + FIRST EPSS + CISA KEV Threat Triage | [Subscribe Free](https://rapidapi.com/logiover/api/cisa-kev-epss-exploit-score-cve-threat-intel-api) |
+| `usaspending_federal_contracts` | USASpending.gov Federal Contracts, Grants & Spending | [Subscribe Free](https://rapidapi.com/logiover/api/us-federal-contracts-grants-spending-api) |
+| `verify_university_edu_domain` | Verify student .edu / academic domains (115k+ ROR) | [Subscribe Free](https://rapidapi.com/logiover/api/global-universities-research-institutions-api) |
+| `search_tv_shows_metadata` | Global TV shows, cast, episodes & broadcast schedules | [Subscribe Free](https://rapidapi.com/logiover/api/tv-shows-episodes-cast-broadcast-schedule-api) |
 
 ## Quick Setup (Claude Desktop / Cursor / Windsurf)
 
