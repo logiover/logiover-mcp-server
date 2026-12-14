@@ -1,7 +1,7 @@
 {
   "name": "@logiover/mcp-server",
-  "version": "1.4.0",
-  "description": "Model Context Protocol (MCP) server for 40 live edge-cached Logiover REST APIs on RapidAPI, API.market & Zyla (US Treasury Debt/IRS FX, CISA KEV/EPSS CVE Triage, USASpending Federal Contracts, Global Universities ROR .edu Verifier, TV Shows/Schedule, Postal/ZIP Geocoder, ClinicalTrials.gov, USGS Earthquakes/NASA EONET, Wikipedia/Wikidata, US Federal Register, Stock Quotes, Forex ECB, Weather/AQI, IP Threat, IBAN/BIN, FDA Drug Labels, World Bank GDP, NHTSA VIN Decoder, Aviation METAR/TAF, Edge NLP, SEC EDGAR XBRL, EU VAT/LEI, SSL/DNS Security, ArXiv Papers, OSV CVE Scanner, YouTube Transcript, URL to LLM Markdown, Shopify Spy, Amazon, Company Enricher).",
+  "version": "1.5.0",
+  "description": "Model Context Protocol (MCP) server for 45 live edge-cached Logiover REST APIs on RapidAPI, API.market & Zyla (US Healthcare NPI Registry, Medical ICD-10/HCPCS/RxNorm, US Nonprofits 501(c)(3)/IRS 990, US FDIC Banks/Branches/Financials, Song Lyrics Synced LRC, US Treasury Debt/IRS FX, CISA KEV/EPSS CVE Triage, USASpending Federal Contracts, Global Universities ROR, TV Shows, Postal/ZIP Geocoder, ClinicalTrials.gov, USGS Earthquakes, Wikipedia/Wikidata, US Federal Register, Stock Quotes, Forex ECB, Weather, IP Threat, IBAN/BIN, FDA Drug Labels, World Bank GDP, NHTSA VIN, Aviation METAR, Edge NLP, SEC EDGAR XBRL, EU VAT/LEI, SSL/DNS, ArXiv, OSV CVE, YouTube Transcript, URL to LLM Markdown, Shopify Spy, Amazon, Company Enricher).",
   "type": "module",
   "bin": {
     "logiover-mcp-server": "./dist/index.js"

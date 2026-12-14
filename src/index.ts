@@ -594,5 +594,78 @@ server.tool(
     )
 );
 
+// 41. US Healthcare NPI Registry & Physician Directory
+server.tool(
+  'us_healthcare_npi_lookup',
+  'Lookup and validate 8M+ U.S. doctors, clinics, hospitals, and pharmacies by 10-digit NPI number (CMS NPPES v2.1).',
+  {
+    npi: z.string().min(10).max(15).describe('10-digit U.S. NPI number such as 1245319599'),
+  },
+  async ({ npi }) =>
+    callRapidApi(
+      'us-healthcare-npi-registry-physician-directory-api.p.rapidapi.com',
+      `/lookup?npi=${encodeURIComponent(npi)}`
+    )
+);
+
+// 42. Medical ICD-10-CM, HCPCS & RxNorm Drug Codes
+server.tool(
+  'medical_icd10_and_rxnorm',
+  'Search official NIH ICD-10-CM clinical diagnosis codes by condition keyword or code prefix.',
+  {
+    q: z.string().min(1).describe('Diagnosis keyword or ICD-10 prefix such as diabetes or E11'),
+    limit: z.number().int().min(1).max(25).optional().default(8),
+  },
+  async ({ q, limit }) =>
+    callRapidApi(
+      'medical-icd-10-cm-hcpcs-rxnorm-drug-codes-api.p.rapidapi.com',
+      `/icd10?q=${encodeURIComponent(q)}&limit=${limit}`
+    )
+);
+
+// 43. US Nonprofits 501(c)(3) & IRS Form 990
+server.tool(
+  'verify_us_nonprofit_501c3_ein',
+  'Verify U.S. 501(c)(3) charity tax-exempt status and latest IRS Form 990 revenue by 9-digit EIN.',
+  {
+    ein: z.string().min(9).max(12).describe('9-digit U.S. EIN such as 53-0196605'),
+  },
+  async ({ ein }) =>
+    callRapidApi(
+      'us-nonprofits-501-c-3-verification-irs-990-api.p.rapidapi.com',
+      `/verify-ein?ein=${encodeURIComponent(ein)}`
+    )
+);
+
+// 44. US FDIC Banks, Branches & Call Report Financials
+server.tool(
+  'fdic_us_bank_financials',
+  'Retrieve official quarterly FDIC Call Report assets, deposits, ROA, and ROE for any U.S. insured bank by CERT.',
+  {
+    cert: z.string().min(1).max(12).describe('FDIC CERT number such as 628 for JPMorgan Chase Bank'),
+    quarters: z.number().int().min(1).max(12).optional().default(4),
+  },
+  async ({ cert, quarters }) =>
+    callRapidApi(
+      'us-fdic-banks-branches-financials-failures-api.p.rapidapi.com',
+      `/financials?cert=${encodeURIComponent(cert)}&quarters=${quarters}`
+    )
+);
+
+// 45. Song Lyrics, Synced LRC & Music Track Metadata
+server.tool(
+  'get_synced_song_lyrics',
+  'Fetch plain lyrics and millisecond-synced LRC karaoke timestamps for any song by artist and track title.',
+  {
+    artist: z.string().min(1).describe('Artist name such as Queen'),
+    track: z.string().min(1).describe('Track title such as Bohemian Rhapsody'),
+  },
+  async ({ artist, track }) =>
+    callRapidApi(
+      'song-lyrics-synced-lrc-music-track-metadata-api.p.rapidapi.com',
+      `/lyrics/get?artist=${encodeURIComponent(artist)}&track=${encodeURIComponent(track)}`
+    )
+);
+
 const transport = new StdioServerTransport();
 await server.connect(transport);

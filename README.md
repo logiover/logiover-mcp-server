@@ -1,13 +1,13 @@
-# Logiover MCP Server — 40 Real-Time Web & Open-Data Tools for Claude, Cursor & Windsurf
+# Logiover MCP Server — 45 Real-Time Web & Open-Data Tools for Claude, Cursor & Windsurf
 
-Give your AI agents sub-second access to 40 edge-cached JSON REST endpoints across Logiover's **53-API RapidAPI Fleet**, **API.market Store (39+ Approved)** & **Zyla API Hub (60 Live Listings)** (free tier on every listing, fair HTTP 200/400/404/503 status codes) with zero headless browser or proxy maintenance.
+Give your AI agents sub-second access to 45 edge-cached JSON REST endpoints across Logiover's **58-API RapidAPI Fleet**, **API.market Store (60 Total / 39+ Approved)** & **Zyla API Hub (60+ Live Listings)** (free tier on every listing, fair HTTP 200/400/404/503 status codes) with zero headless browser or proxy maintenance.
 
-- **Free RapidAPI Keys ($0 BASIC Tier on All 53 APIs):** https://rapidapi.com/user/logiover
+- **Free RapidAPI Keys ($0 BASIC Tier on All 58 APIs):** https://rapidapi.com/user/logiover
 - **API.market Storefront (Free Trial + PAYG):** https://api.market/store/logiover
 - **Full OpenAPI Docs & n8n Templates:** https://logiover.com/apis/
 - **Machine-Readable Catalog (`llms.txt`):** https://logiover.com/llms.txt
 
-## Included MCP Tools (40)
+## Included MCP Tools (45)
 
 | Tool | Description | RapidAPI Hub |
 |---|---|---|
@@ -50,6 +50,11 @@ Give your AI agents sub-second access to 40 edge-cached JSON REST endpoints acro
 | `usaspending_federal_contracts` | USASpending.gov Federal Contracts, Grants & Spending | [Subscribe Free](https://rapidapi.com/logiover/api/us-federal-contracts-grants-spending-api) |
 | `verify_university_edu_domain` | Verify student .edu / academic domains (115k+ ROR) | [Subscribe Free](https://rapidapi.com/logiover/api/global-universities-research-institutions-api) |
 | `search_tv_shows_metadata` | Global TV shows, cast, episodes & broadcast schedules | [Subscribe Free](https://rapidapi.com/logiover/api/tv-shows-episodes-cast-broadcast-schedule-api) |
+| `us_healthcare_npi_lookup` | US Healthcare CMS NPI Registry doctors & clinics lookup | [Subscribe Free](https://rapidapi.com/logiover/api/us-healthcare-npi-registry-physician-directory-api) |
+| `medical_icd10_and_rxnorm` | Official NIH ICD-10-CM, HCPCS & RxNorm drug codes | [Subscribe Free](https://rapidapi.com/logiover/api/medical-icd-10-cm-hcpcs-rxnorm-drug-codes-api) |
+| `verify_us_nonprofit_501c3_ein` | US 501(c)(3) charity EIN verification & IRS Form 990 | [Subscribe Free](https://rapidapi.com/logiover/api/us-nonprofits-501-c-3-verification-irs-990-api) |
+| `fdic_us_bank_financials` | Official FDIC US banks, branches & Call Report ROA/ROE | [Subscribe Free](https://rapidapi.com/logiover/api/us-fdic-banks-branches-financials-failures-api) |
+| `get_synced_song_lyrics` | Plain & synced LRC song lyrics + music track metadata | [Subscribe Free](https://rapidapi.com/logiover/api/song-lyrics-synced-lrc-music-track-metadata-api) |
 
 ## Quick Setup (Claude Desktop / Cursor / Windsurf)
 
