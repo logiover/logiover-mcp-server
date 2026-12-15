@@ -667,5 +667,73 @@ server.tool(
     )
 );
 
+server.tool(
+  'global_macro_cpi_and_rates',
+  'Fetch annual CPI inflation history & IMF forecasts for any ISO-3 country plus ECB policy rates and US Treasury yields.',
+  {
+    country: z.string().default('USA').describe('ISO-3 country code such as USA, GBR, DEU, JPN'),
+    years: z.number().int().min(3).max(30).default(10).describe('Number of years to return'),
+  },
+  async ({ country, years }) =>
+    callRapidApi(
+      'global-macro-economy-cpi-inflation-central-bank-rates.p.rapidapi.com',
+      `/cpi-inflation?country=${encodeURIComponent(country)}&years=${years}`
+    )
+);
+
+server.tool(
+  'us_cfpb_bank_complaints',
+  'Search official US CFPB consumer complaints against banks, credit cards, and fintechs or inspect company risk profiles.',
+  {
+    name: z.string().min(2).describe('Financial institution name such as JPMORGAN CHASE or Wells Fargo'),
+  },
+  async ({ name }) =>
+    callRapidApi(
+      'us-cfpb-bank-fintech-credit-complaints-api.p.rapidapi.com',
+      `/company?name=${encodeURIComponent(name)}`
+    )
+);
+
+server.tool(
+  'tech_news_hackernews_trends',
+  'Fetch live Hacker News + Lobste.rs tech frontpage or search trending AI & startup stories.',
+  {
+    q: z.string().optional().describe('Optional search query; omit for live unified frontpage'),
+    limit: z.number().int().min(1).max(30).default(10).describe('Maximum stories to return'),
+  },
+  async ({ q, limit }) =>
+    callRapidApi(
+      'tech-news-hacker-news-trends-startup-buzz-api.p.rapidapi.com',
+      q ? `/search?q=${encodeURIComponent(q)}&limit=${limit}` : `/frontpage?feed=all&limit=${limit}`
+    )
+);
+
+server.tool(
+  'space_satellites_iss_tracker',
+  'Track live International Space Station telemetry or look up active NORAD satellite TLE orbital parameters.',
+  {
+    norad_id: z.number().int().optional().describe('Optional NORAD ID (e.g. 25544); omit for live ISS coordinates'),
+  },
+  async ({ norad_id }) =>
+    callRapidApi(
+      'space-satellites-live-iss-tracker-solar-astronomy-api.p.rapidapi.com',
+      norad_id ? `/satellite?norad_id=${norad_id}` : '/iss-live?units=kilometers'
+    )
+);
+
+server.tool(
+  'noaa_coastal_tides_marine',
+  'Retrieve official NOAA high/low tide predictions or find the nearest coastal tide station by coordinates.',
+  {
+    station_id: z.string().default('9414290').describe('NOAA coastal station ID (e.g. 9414290 for San Francisco)'),
+    days: z.number().int().min(1).max(7).default(2).describe('Forecast horizon in days'),
+  },
+  async ({ station_id, days }) =>
+    callRapidApi(
+      'noaa-coastal-tides-water-levels-marine-sensors-api.p.rapidapi.com',
+      `/tides?station_id=${encodeURIComponent(station_id)}&days=${days}&units=metric`
+    )
+);
+
 const transport = new StdioServerTransport();
 await server.connect(transport);

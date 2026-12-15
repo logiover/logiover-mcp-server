@@ -1,13 +1,13 @@
-# Logiover MCP Server — 45 Real-Time Web & Open-Data Tools for Claude, Cursor & Windsurf
+# Logiover MCP Server — 50 Real-Time Web & Open-Data Tools for Claude, Cursor & Windsurf
 
-Give your AI agents sub-second access to 45 edge-cached JSON REST endpoints across Logiover's **58-API RapidAPI Fleet**, **API.market Store (60 Total / 39+ Approved)** & **Zyla API Hub (60+ Live Listings)** (free tier on every listing, fair HTTP 200/400/404/503 status codes) with zero headless browser or proxy maintenance.
+Give your AI agents sub-second access to 50 edge-cached JSON REST endpoints across Logiover's **63-API RapidAPI Fleet**, **API.market Store (65 Total / 42+ Approved)** & **Zyla API Hub (65+ Live Listings)** (free tier on every listing, fair HTTP 200/400/404/503 status codes) with zero headless browser or proxy maintenance.
 
-- **Free RapidAPI Keys ($0 BASIC Tier on All 58 APIs):** https://rapidapi.com/user/logiover
+- **Free RapidAPI Keys ($0 BASIC Tier on All 63 APIs):** https://rapidapi.com/user/logiover
 - **API.market Storefront (Free Trial + PAYG):** https://api.market/store/logiover
 - **Full OpenAPI Docs & n8n Templates:** https://logiover.com/apis/
 - **Machine-Readable Catalog (`llms.txt`):** https://logiover.com/llms.txt
 
-## Included MCP Tools (45)
+## Included MCP Tools (50)
 
 | Tool | Description | RapidAPI Hub |
 |---|---|---|
@@ -55,6 +55,11 @@ Give your AI agents sub-second access to 45 edge-cached JSON REST endpoints acro
 | `verify_us_nonprofit_501c3_ein` | US 501(c)(3) charity EIN verification & IRS Form 990 | [Subscribe Free](https://rapidapi.com/logiover/api/us-nonprofits-501-c-3-verification-irs-990-api) |
 | `fdic_us_bank_financials` | Official FDIC US banks, branches & Call Report ROA/ROE | [Subscribe Free](https://rapidapi.com/logiover/api/us-fdic-banks-branches-financials-failures-api) |
 | `get_synced_song_lyrics` | Plain & synced LRC song lyrics + music track metadata | [Subscribe Free](https://rapidapi.com/logiover/api/song-lyrics-synced-lrc-music-track-metadata-api) |
+| `global_macro_cpi_and_rates` | IMF CPI inflation, GDP forecasts, ECB & US Treasury rates | [Subscribe Free](https://rapidapi.com/logiover/api/global-macro-economy-cpi-inflation-central-bank-rates) |
+| `us_cfpb_bank_complaints` | US CFPB consumer complaints & bank/fintech risk profiles | [Subscribe Free](https://rapidapi.com/logiover/api/us-cfpb-bank-fintech-credit-complaints-api) |
+| `tech_news_hackernews_trends` | Live Hacker News + Lobste.rs trends & Show HN launches | [Subscribe Free](https://rapidapi.com/logiover/api/tech-news-hacker-news-trends-startup-buzz-api) |
+| `space_satellites_iss_tracker` | Real-time ISS telemetry & NORAD TLE satellite orbits | [Subscribe Free](https://rapidapi.com/logiover/api/space-satellites-live-iss-tracker-solar-astronomy-api) |
+| `noaa_coastal_tides_marine` | Official NOAA coastal high/low tide predictions & sensors | [Subscribe Free](https://rapidapi.com/logiover/api/noaa-coastal-tides-water-levels-marine-sensors-api) |
 
 ## Quick Setup (Claude Desktop / Cursor / Windsurf)
 
