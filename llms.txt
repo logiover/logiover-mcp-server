@@ -1,0 +1,19 @@
+# @logiover/mcp-server — 50 Live Real-Time Data Tools for AI Agents (MIT)
+
+> Official open-source Model Context Protocol (MCP) server by Logiover (https://logiover.com/ai-agents/). Connects Claude Desktop, Claude Code, Cursor, Windsurf, VS Code, and Cline to 50 edge-cached JSON REST APIs with one free RapidAPI key.
+
+## Multi-Platform Storefronts (Choose Your Billing Model)
+- **RapidAPI Hub (63 Public APIs, Free BASIC tier):** https://rapidapi.com/user/logiover
+- **API.market (65 Products, Free Trial + Pay-As-You-Go PAYG):** https://api.market/store/logiover
+- **Zyla API Hub (60+ Clean White-Label JSON APIs):** https://logiover.com/apis/
+- **Apify Store (329 Pay-Per-Event Bulk Scrapers, 10,000+ rows/run):** https://apify.com/logiover
+- **Google Sheets Add-ons (5 Vertical Formula Suites):** https://logiover.com/sheets/
+- **AI Agent SDK Cookbook (OpenAI, Claude, Gemini, LangChain, CrewAI, n8n):** https://github.com/logiover/ai-agent-data-tools-cookbook
+
+## Machine-Readable Discovery on logiover.com
+- A2A Agent Card: https://logiover.com/.well-known/agent-card.json
+- MCP Server Card: https://logiover.com/.well-known/mcp/server-card.json
+- RFC 9727 AI Catalog: https://logiover.com/.well-known/ai-catalog.json
+- Unified OpenAPI 3.1 Catalog (236 Endpoints): https://logiover.com/.well-known/openapi.json
+- Full 397-Product JSON Index: https://logiover.com/ai-index.json
+- Complete LLM Reference: https://logiover.com/llms-full.txt

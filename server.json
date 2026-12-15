@@ -1,0 +1,30 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-10-17/server.schema.json",
+  "name": "io.github.logiover/logiover-mcp-server",
+  "title": "Logiover 50-Tool Real-Time Data MCP Server",
+  "description": "Connect Claude Desktop, Claude Code, Cursor, Windsurf, and Cline to 50 live edge-cached JSON REST APIs across Web/RAG Markdown, YouTube Transcripts, Google SERP, SEC EDGAR XBRL, IMF Macro CPI, FDIC/CFPB Banking, US Healthcare NPI/ICD-10/RxNorm/FDA/ClinicalTrials, CISA KEV/EPSS Cybersecurity, Shopify/Amazon E-Commerce, Space ISS/NORAD, NOAA Tides, and Hacker News Trends.",
+  "version": "1.6.1",
+  "websiteUrl": "https://logiover.com/ai-agents/",
+  "repository": {
+    "url": "https://github.com/logiover/logiover-mcp-server",
+    "source": "github"
+  },
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "@logiover/mcp-server",
+      "version": "1.6.1",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "RAPIDAPI_KEY",
+          "description": "Free or paid RapidAPI key from https://rapidapi.com/user/logiover (free BASIC tier on every API).",
+          "isRequired": true,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}
