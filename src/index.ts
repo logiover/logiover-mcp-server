@@ -735,5 +735,74 @@ server.tool(
     )
 );
 
+server.tool(
+  'nws_severe_weather_alerts',
+  'Fetch active U.S. NOAA National Weather Service severe weather alerts by state or 7-day point forecast by coordinates.',
+  {
+    area: z.string().optional().default('CA').describe('2-letter U.S. state code (e.g. CA, TX, FL, NY)'),
+    limit: z.number().int().min(1).max(25).default(10).describe('Maximum active alerts'),
+  },
+  async ({ area, limit }) =>
+    callRapidApi(
+      'us-national-weather-service-alerts-point-forecasts-api.p.rapidapi.com',
+      `/alerts?area=${encodeURIComponent(area)}&limit=${limit}`
+    )
+);
+
+server.tool(
+  'uk_grid_carbon_intensity',
+  'Retrieve live Great Britain electricity carbon intensity (gCO2/kWh), greenest charging window, or postcode grid mix.',
+  {
+    postcode: z.string().optional().describe('Optional UK outward postcode (e.g. SW1A, M1, EH1)'),
+    horizon: z.enum(['current', '24h', '48h']).optional().default('24h').describe('Forecast horizon when no postcode is provided'),
+  },
+  async ({ postcode, horizon }) =>
+    callRapidApi(
+      'uk-grid-carbon-intensity-renewable-fuel-mix-api.p.rapidapi.com',
+      postcode ? `/postcode?postcode=${encodeURIComponent(postcode)}` : `/intensity?horizon=${horizon}`
+    )
+);
+
+server.tool(
+  'uk_parliament_lookup',
+  'Search UK Members of Parliament (MPs/Lords) or retrieve recent House of Commons voting divisions.',
+  {
+    q: z.string().optional().describe('Optional MP surname (e.g. Starmer) — leave empty to fetch recent Commons votes'),
+    limit: z.number().int().min(1).max(20).default(5).describe('Maximum results'),
+  },
+  async ({ q, limit }) =>
+    callRapidApi(
+      'uk-parliament-mps-constituencies-commons-votes-api.p.rapidapi.com',
+      q ? `/members?q=${encodeURIComponent(q)}&limit=${limit}` : `/votes?limit=${limit}`
+    )
+);
+
+server.tool(
+  'open_access_art_museum',
+  'Search 60,000+ CC0 Public Domain fine art paintings and sculptures with high-resolution commercial-safe image URLs.',
+  {
+    q: z.string().default('Monet').describe('Artist, painting, or movement keyword'),
+    limit: z.number().int().min(1).max(20).default(5).describe('Maximum artworks'),
+  },
+  async ({ q, limit }) =>
+    callRapidApi(
+      'open-access-fine-art-museum-cc0-paintings-api.p.rapidapi.com',
+      `/search?q=${encodeURIComponent(q)}&cc0_only=true&limit=${limit}`
+    )
+);
+
+server.tool(
+  'pubchem_chemical_compound',
+  'Query NIH PubChem by chemical/drug name, CID, or InChIKey for formula, SMILES, IUPAC name, and Lipinski Rule-of-5 score.',
+  {
+    q: z.string().default('aspirin').describe('Compound name (e.g. aspirin, caffeine), numeric CID, or InChIKey'),
+  },
+  async ({ q }) =>
+    callRapidApi(
+      'pubchem-chemical-compounds-smiles-lipinski-api.p.rapidapi.com',
+      `/compound?q=${encodeURIComponent(q)}`
+    )
+);
+
 const transport = new StdioServerTransport();
 await server.connect(transport);

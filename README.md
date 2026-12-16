@@ -1,13 +1,13 @@
-# Logiover MCP Server — 50 Real-Time Web & Open-Data Tools for Claude, Cursor & Windsurf
+# Logiover MCP Server — 55 Real-Time Web & Open-Data Tools for Claude, Cursor & Windsurf
 
-Give your AI agents sub-second access to 50 edge-cached JSON REST endpoints across Logiover's **63-API RapidAPI Fleet**, **API.market Store (65 Total / 42+ Approved)** & **Zyla API Hub (65+ Live Listings)** (free tier on every listing, fair HTTP 200/400/404/503 status codes) with zero headless browser or proxy maintenance.
+Give your AI agents sub-second access to 55 edge-cached JSON REST endpoints across Logiover's **68-API RapidAPI Fleet**, **API.market Store (70 Total / 50+ Approved)** & **Zyla API Hub (65+ Live Listings)** (free tier on every listing, fair HTTP 200/400/404/503 status codes) with zero headless browser or proxy maintenance.
 
-- **Free RapidAPI Keys ($0 BASIC Tier on All 63 APIs):** https://rapidapi.com/user/logiover
+- **Free RapidAPI Keys ($0 BASIC Tier on All 68 APIs):** https://rapidapi.com/user/logiover
 - **API.market Storefront (Free Trial + PAYG):** https://api.market/store/logiover
 - **Full OpenAPI Docs & n8n Templates:** https://logiover.com/apis/
 - **Machine-Readable Catalog (`llms.txt`):** https://logiover.com/llms.txt
 
-## Included MCP Tools (50)
+## Included MCP Tools (55)
 
 | Tool | Description | RapidAPI Hub |
 |---|---|---|
@@ -60,6 +60,11 @@ Give your AI agents sub-second access to 50 edge-cached JSON REST endpoints acro
 | `tech_news_hackernews_trends` | Live Hacker News + Lobste.rs trends & Show HN launches | [Subscribe Free](https://rapidapi.com/logiover/api/tech-news-hacker-news-trends-startup-buzz-api) |
 | `space_satellites_iss_tracker` | Real-time ISS telemetry & NORAD TLE satellite orbits | [Subscribe Free](https://rapidapi.com/logiover/api/space-satellites-live-iss-tracker-solar-astronomy-api) |
 | `noaa_coastal_tides_marine` | Official NOAA coastal high/low tide predictions & sensors | [Subscribe Free](https://rapidapi.com/logiover/api/noaa-coastal-tides-water-levels-marine-sensors-api) |
+| `nws_severe_weather_alerts` | Live U.S. NOAA NWS severe weather warnings & forecasts | [Subscribe Free](https://rapidapi.com/logiover/api/us-national-weather-service-alerts-point-forecasts-api) |
+| `uk_grid_carbon_intensity` | Live Great Britain grid carbon intensity (gCO2/kWh) & fuel mix | [Subscribe Free](https://rapidapi.com/logiover/api/uk-grid-carbon-intensity-renewable-fuel-mix-api) |
+| `uk_parliament_lookup` | UK Parliament MPs, constituencies & Commons voting divisions | [Subscribe Free](https://rapidapi.com/logiover/api/uk-parliament-mps-constituencies-commons-votes-api) |
+| `open_access_art_museum` | 60,000+ CC0 Public Domain paintings & high-res museum images | [Subscribe Free](https://rapidapi.com/logiover/api/open-access-fine-art-museum-cc0-paintings-api) |
+| `pubchem_chemical_compound` | NIH PubChem compounds, SMILES, CAS numbers & Lipinski Rule-of-5 | [Subscribe Free](https://rapidapi.com/logiover/api/pubchem-chemical-compounds-smiles-lipinski-api) |
 
 ## Quick Setup (Claude Desktop / Cursor / Windsurf)
 
