@@ -69,7 +69,7 @@ Give your AI agents sub-second access to 60 edge-cached JSON REST endpoints acro
 | `eu_vat_number_verify` | Live European Commission VIES VAT lookup & company verification | [Subscribe Free](https://rapidapi.com/logiover/api/eu-vat-number-validator-global-tax-id-verification-api) |
 | `uk_street_crime_safety_score` | Official UK street crime breakdown & 0-100 postcode safety score | [Subscribe Free](https://rapidapi.com/logiover/api/uk-street-crime-safety-score-police-neighborhoods-api) |
 | `uk_food_hygiene_search` | 600,000+ UK FSA FHRS 0-5 restaurant food hygiene ratings | [Subscribe Free](https://rapidapi.com/logiover/api/uk-food-hygiene-ratings-restaurant-inspection-api) |
-| `eurostat_eu_inflation_gdp` | Official Eurostat EU27/Eurozone HICP inflation, GDP & unemployment | [Subscribe Free](https://rapidapi.com/logiover/api/eu-economic-indicators-inflation-hicp-gdp-statistics-api) |
+| `eurostat_eu_inflation_gdp` | Official Eurostat EU27/Eurozone HICP inflation, GDP & unemployment | [Subscribe Free](https://rapidapi.com/logiover/api/eu-economic-indicators-hicp-inflation-gdp-stats-api) |
 
 ## Quick Setup (Claude Desktop / Cursor / Windsurf)
 

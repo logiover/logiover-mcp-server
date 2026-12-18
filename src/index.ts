@@ -870,7 +870,7 @@ server.tool(
   },
   async ({ country, since }) =>
     callRapidApi(
-      'eu-economic-indicators-inflation-hicp-gdp-statistics-api.p.rapidapi.com',
+      'eu-economic-indicators-hicp-inflation-gdp-stats-api.p.rapidapi.com',
       `/inflation?country=${encodeURIComponent(country)}&since=${encodeURIComponent(since)}`
     )
 );
