@@ -1,7 +1,7 @@
 {
   "name": "@logiover/mcp-server",
-  "version": "1.7.0",
-  "description": "Model Context Protocol (MCP) server for 55 live edge-cached Logiover REST APIs on RapidAPI, API.market & Zyla (US NWS Severe Weather Alerts, UK Grid Carbon Intensity, UK Parliament Votes, CC0 Fine Art Museum, NIH PubChem Chemical Compounds, Global Macro CPI/IMF/ECB/Treasury, US CFPB Bank Complaints, Hacker News Tech Trends, Space Satellites ISS/NORAD TLE, NOAA Coastal Tides, US Healthcare NPI, Medical ICD-10/RxNorm, US Nonprofits 501(c)(3)/IRS 990, US FDIC Banks, Song Lyrics Synced LRC, US Treasury, CISA KEV/EPSS, USASpending, Global Universities ROR, TV Shows, ClinicalTrials.gov, USGS Earthquakes, Wikipedia, Federal Register, Stock Quotes, Forex, Weather, IP Threat, IBAN/BIN, FDA, World Bank, NHTSA VIN, METAR, Edge NLP, SEC EDGAR XBRL, EU VAT/LEI, SSL/DNS, ArXiv, OSV CVE, YouTube Transcript, URL to LLM Markdown, Shopify Spy, Amazon, Company Enricher).",
+  "version": "1.8.0",
+  "description": "Model Context Protocol (MCP) server for 60 live edge-cached Logiover REST APIs on RapidAPI, API.market & Zyla (OSV Package Vulnerability & SBOM Scanner, EU VAT VIES Validator, UK Street Crime & Safety Score, UK Food Hygiene Ratings FHRS, Eurostat EU Inflation/GDP, US NWS Severe Weather Alerts, UK Grid Carbon Intensity, UK Parliament Votes, CC0 Fine Art Museum, NIH PubChem Chemical Compounds, and 50+ commercial-safe open-data APIs).",
   "type": "module",
   "bin": {
     "logiover-mcp-server": "./dist/index.js"

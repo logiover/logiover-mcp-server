@@ -1,13 +1,13 @@
-# Logiover MCP Server — 55 Real-Time Web & Open-Data Tools for Claude, Cursor & Windsurf
+# Logiover MCP Server — 60 Real-Time Web & Open-Data Tools for Claude, Cursor & Windsurf
 
-Give your AI agents sub-second access to 55 edge-cached JSON REST endpoints across Logiover's **68-API RapidAPI Fleet**, **API.market Store (70 Total / 50+ Approved)** & **Zyla API Hub (65+ Live Listings)** (free tier on every listing, fair HTTP 200/400/404/503 status codes) with zero headless browser or proxy maintenance.
+Give your AI agents sub-second access to 60 edge-cached JSON REST endpoints across Logiover's **73-API RapidAPI Fleet**, **API.market Store (75 Total / 50+ Approved)** & **Zyla API Hub (75 Live Listings)** (free tier on every listing, fair HTTP 200/400/404/503 status codes) with zero headless browser or proxy maintenance.
 
-- **Free RapidAPI Keys ($0 BASIC Tier on All 68 APIs):** https://rapidapi.com/user/logiover
+- **Free RapidAPI Keys ($0 BASIC Tier on All 73 APIs):** https://rapidapi.com/user/logiover
 - **API.market Storefront (Free Trial + PAYG):** https://api.market/store/logiover
 - **Full OpenAPI Docs & n8n Templates:** https://logiover.com/apis/
 - **Machine-Readable Catalog (`llms.txt`):** https://logiover.com/llms.txt
 
-## Included MCP Tools (55)
+## Included MCP Tools (60)
 
 | Tool | Description | RapidAPI Hub |
 |---|---|---|
@@ -65,6 +65,11 @@ Give your AI agents sub-second access to 55 edge-cached JSON REST endpoints acro
 | `uk_parliament_lookup` | UK Parliament MPs, constituencies & Commons voting divisions | [Subscribe Free](https://rapidapi.com/logiover/api/uk-parliament-mps-constituencies-commons-votes-api) |
 | `open_access_art_museum` | 60,000+ CC0 Public Domain paintings & high-res museum images | [Subscribe Free](https://rapidapi.com/logiover/api/open-access-fine-art-museum-cc0-paintings-api) |
 | `pubchem_chemical_compound` | NIH PubChem compounds, SMILES, CAS numbers & Lipinski Rule-of-5 | [Subscribe Free](https://rapidapi.com/logiover/api/pubchem-chemical-compounds-smiles-lipinski-api) |
+| `osv_package_vulnerability_scan` | Real-time OSV.dev CVE & SBOM scanner for npm/PyPI/Go/Maven/Cargo | [Subscribe Free](https://rapidapi.com/logiover/api/open-source-package-vulnerability-sbom-security-api) |
+| `eu_vat_number_verify` | Live European Commission VIES VAT lookup & company verification | [Subscribe Free](https://rapidapi.com/logiover/api/eu-vat-number-validator-global-tax-id-verification-api) |
+| `uk_street_crime_safety_score` | Official UK street crime breakdown & 0-100 postcode safety score | [Subscribe Free](https://rapidapi.com/logiover/api/uk-street-crime-safety-score-police-neighborhoods-api) |
+| `uk_food_hygiene_search` | 600,000+ UK FSA FHRS 0-5 restaurant food hygiene ratings | [Subscribe Free](https://rapidapi.com/logiover/api/uk-food-hygiene-ratings-restaurant-inspection-api) |
+| `eurostat_eu_inflation_gdp` | Official Eurostat EU27/Eurozone HICP inflation, GDP & unemployment | [Subscribe Free](https://rapidapi.com/logiover/api/eu-economic-indicators-inflation-hicp-gdp-statistics-api) |
 
 ## Quick Setup (Claude Desktop / Cursor / Windsurf)
 

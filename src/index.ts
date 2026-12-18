@@ -804,5 +804,76 @@ server.tool(
     )
 );
 
+server.tool(
+  'osv_package_vulnerability_scan',
+  'Scan any open-source package (npm, PyPI, Go, Maven, crates.io, NuGet) and optional version for real-time CVEs and fixed versions via OSV.dev.',
+  {
+    ecosystem: z.string().default('npm').describe('Package ecosystem (npm, PyPI, Go, Maven, crates.io, NuGet)'),
+    package_name: z.string().default('lodash').describe('Package name'),
+    version: z.string().optional().describe('Optional exact package version'),
+  },
+  async ({ ecosystem, package_name, version }) =>
+    callRapidApi(
+      'open-source-package-vulnerability-sbom-security-api.p.rapidapi.com',
+      `/check?ecosystem=${encodeURIComponent(ecosystem)}&package_name=${encodeURIComponent(package_name)}${version ? `&version=${encodeURIComponent(version)}` : ''}`
+    )
+);
+
+server.tool(
+  'eu_vat_number_verify',
+  'Verify an EU VAT number live via European Commission VIES and retrieve legal company name and registered address.',
+  {
+    vat_number: z.string().default('IE6388047V').describe('Full EU VAT number with 2-letter country prefix (e.g. IE6388047V)'),
+  },
+  async ({ vat_number }) =>
+    callRapidApi(
+      'eu-vat-number-validator-global-tax-id-verification-api.p.rapidapi.com',
+      `/verify?vat_number=${encodeURIComponent(vat_number)}`
+    )
+);
+
+server.tool(
+  'uk_street_crime_safety_score',
+  'Retrieve official UK street-level crime breakdown and computed 0-100 area safety score for any UK postcode.',
+  {
+    postcode: z.string().default('SW1A 1AA').describe('UK postcode (e.g. SW1A 1AA, M1 1AE)'),
+    limit: z.number().int().min(1).max(30).default(10).describe('Maximum street incidents to return'),
+  },
+  async ({ postcode, limit }) =>
+    callRapidApi(
+      'uk-street-crime-safety-score-police-neighborhoods-api.p.rapidapi.com',
+      `/street-crimes?postcode=${encodeURIComponent(postcode)}&limit=${limit}`
+    )
+);
+
+server.tool(
+  'uk_food_hygiene_search',
+  'Search 600,000+ UK restaurants, cafes, hotels, and takeaways for official FSA 0-5 food hygiene ratings and sub-scores.',
+  {
+    name: z.string().default('Dishoom').describe('Business or restaurant name'),
+    address: z.string().optional().default('London').describe('City, street, or postcode filter'),
+    limit: z.number().int().min(1).max(25).default(10).describe('Maximum results'),
+  },
+  async ({ name, address, limit }) =>
+    callRapidApi(
+      'uk-food-hygiene-ratings-restaurant-inspection-api.p.rapidapi.com',
+      `/search?name=${encodeURIComponent(name)}&address=${encodeURIComponent(address)}&limit=${limit}`
+    )
+);
+
+server.tool(
+  'eurostat_eu_inflation_gdp',
+  'Retrieve official Eurostat monthly HICP inflation or multi-country EU economic benchmarks.',
+  {
+    country: z.string().default('DE').describe('EU country code (DE, FR, IT, ES, NL, PL, EA20, EU27_2020)'),
+    since: z.string().default('2024-01').describe('Start month YYYY-MM'),
+  },
+  async ({ country, since }) =>
+    callRapidApi(
+      'eu-economic-indicators-inflation-hicp-gdp-statistics-api.p.rapidapi.com',
+      `/inflation?country=${encodeURIComponent(country)}&since=${encodeURIComponent(since)}`
+    )
+);
+
 const transport = new StdioServerTransport();
 await server.connect(transport);
