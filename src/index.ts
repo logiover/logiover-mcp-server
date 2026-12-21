@@ -40,7 +40,7 @@ async function callRapidApi(host: string, pathAndQuery: string, options?: { meth
 
 const server = new McpServer({
   name: 'logiover-mcp-server',
-  version: '1.3.0',
+  version: '1.9.0',
 });
 
 // 1. Web Page to Clean LLM Markdown
@@ -872,6 +872,80 @@ server.tool(
     callRapidApi(
       'eu-economic-indicators-hicp-inflation-gdp-stats-api.p.rapidapi.com',
       `/inflation?country=${encodeURIComponent(country)}&since=${encodeURIComponent(since)}`
+    )
+);
+
+
+// 61. Domain WHOIS, RDAP Expiry & IP Netblock Intelligence
+server.tool(
+  'whois_rdap_domain_lookup',
+  'Query authoritative IANA/TLD RDAP domain registration data (registrar, creation/expiration dates, domain age in days, DNSSEC, nameservers) or check expiry urgency.',
+  {
+    domain: z.string().default('cloudflare.com').describe('Domain name (e.g. cloudflare.com, openai.com)'),
+  },
+  async ({ domain }) =>
+    callRapidApi(
+      'domain-whois-rdap-expiry-registrar-ip-netblock-api.p.rapidapi.com',
+      `/domain?domain=${encodeURIComponent(domain)}`
+    )
+);
+
+// 62. DMARC, SPF, DKIM, BIMI & Email Security Deliverability Audit
+server.tool(
+  'email_security_dmarc_spf_dkim_audit',
+  'Run a full 0-100 email authentication & anti-spoofing audit (MX provider, RFC 7208 SPF 10-lookup count, DMARC policy, DKIM RSA bit strength, BIMI, MTA-STS, TLS-RPT).',
+  {
+    domain: z.string().default('github.com').describe('Domain to audit for email deliverability & spoofing protection'),
+    selectors: z.string().optional().describe('Optional comma-separated custom DKIM selectors (e.g. google,selector1,s1,k1)'),
+  },
+  async ({ domain, selectors }) =>
+    callRapidApi(
+      'dmarc-spf-dkim-bimi-email-security-audit-api.p.rapidapi.com',
+      `/audit?domain=${encodeURIComponent(domain)}${selectors ? `&selectors=${encodeURIComponent(selectors)}` : ''}`
+    )
+);
+
+// 63. PubMed & Europe PMC Biomedical Literature Search (37M+ Papers)
+server.tool(
+  'pubmed_biomedical_search',
+  'Search 37M+ peer-reviewed biomedical & clinical research papers from NIH PubMed and Europe PMC with PMIDs, DOIs, abstracts, citation counts, and open-access flags.',
+  {
+    q: z.string().default('crispr gene therapy').describe('Biomedical search query, drug, gene, condition, or author'),
+    open_access_only: z.boolean().optional().default(false).describe('Filter to open-access full-text articles only'),
+    limit: z.number().int().min(1).max(25).optional().default(10),
+  },
+  async ({ q, open_access_only, limit }) =>
+    callRapidApi(
+      'pubmed-biomedical-research-abstracts-citations-api.p.rapidapi.com',
+      `/search?q=${encodeURIComponent(q)}&open_access_only=${open_access_only}&limit=${limit}`
+    )
+);
+
+// 64. PeeringDB Global Data Centers, IXP Peering & Carrier ASN Lookup
+server.tool(
+  'peeringdb_asn_datacenter_lookup',
+  'Inspect any cloud, ISP, or telecom Autonomous System Number (ASN) for PeeringDB colocation data centers, connected Internet Exchange Points (IXPs), peering policy, and NOC contacts.',
+  {
+    asn: z.string().default('13335').describe('Autonomous System Number (e.g. 13335 for Cloudflare, 16509 for AWS, 15169 for Google)'),
+  },
+  async ({ asn }) =>
+    callRapidApi(
+      'global-data-centers-ixp-peering-carrier-asn-api.p.rapidapi.com',
+      `/asn?asn=${encodeURIComponent(asn)}`
+    )
+);
+
+// 65. US Census Street Geocoder & 11/15-Digit FIPS Census Tract Lookup (HMDA/CRA)
+server.tool(
+  'us_census_fips_street_geocode',
+  'Geocode a U.S. street address via official U.S. Census Bureau TIGER/Line into coordinates plus State, County, 11-digit Census Tract, and 15-digit Census Block FIPS GEOIDs.',
+  {
+    address: z.string().default('4600 Silver Hill Rd, Washington, DC 20233').describe('Full U.S. street address with city/state or ZIP'),
+  },
+  async ({ address }) =>
+    callRapidApi(
+      'us-census-street-geocoder-fips-tracts-counties-api.p.rapidapi.com',
+      `/geocode?address=${encodeURIComponent(address)}`
     )
 );
 
