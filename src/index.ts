@@ -40,7 +40,7 @@ async function callRapidApi(host: string, pathAndQuery: string, options?: { meth
 
 const server = new McpServer({
   name: 'logiover-mcp-server',
-  version: '1.9.0',
+  version: '1.10.0',
 });
 
 // 1. Web Page to Clean LLM Markdown
@@ -879,74 +879,94 @@ server.tool(
 // 61. Domain WHOIS, RDAP Expiry & IP Netblock Intelligence
 server.tool(
   'whois_rdap_domain_lookup',
-  'Query authoritative IANA/TLD RDAP domain registration data (registrar, creation/expiration dates, domain age in days, DNSSEC, nameservers) or check expiry urgency.',
-  {
-    domain: z.string().default('cloudflare.com').describe('Domain name (e.g. cloudflare.com, openai.com)'),
-  },
-  async ({ domain }) =>
-    callRapidApi(
-      'domain-whois-rdap-expiry-registrar-ip-netblock-api.p.rapidapi.com',
-      `/domain?domain=${encodeURIComponent(domain)}`
-    )
+  'Query authoritative IANA/TLD RDAP domain registration data (registrar, creation/expiration dates, domain age in days, EPP locks, DNSSEC, nameservers).',
+  { domain: z.string().default('cloudflare.com').describe('Domain name (e.g. cloudflare.com, stripe.com)') },
+  async ({ domain }) => callRapidApi('domain-whois-rdap-expiry-registrar-ip-netblock-api.p.rapidapi.com', `/domain?domain=${encodeURIComponent(domain)}`)
 );
 
 // 62. DMARC, SPF, DKIM, BIMI & Email Security Deliverability Audit
 server.tool(
   'email_security_dmarc_spf_dkim_audit',
-  'Run a full 0-100 email authentication & anti-spoofing audit (MX provider, RFC 7208 SPF 10-lookup count, DMARC policy, DKIM RSA bit strength, BIMI, MTA-STS, TLS-RPT).',
+  'Run a full 0-100 email authentication & anti-spoofing audit (MX provider, recursive RFC 7208 SPF 10-lookup count, DMARC policy, DKIM RSA bit strength, BIMI, MTA-STS).',
   {
-    domain: z.string().default('github.com').describe('Domain to audit for email deliverability & spoofing protection'),
-    selectors: z.string().optional().describe('Optional comma-separated custom DKIM selectors (e.g. google,selector1,s1,k1)'),
+    domain: z.string().default('github.com').describe('Domain to audit'),
+    selectors: z.string().optional().describe('Optional comma-separated custom DKIM selectors'),
   },
   async ({ domain, selectors }) =>
-    callRapidApi(
-      'dmarc-spf-dkim-bimi-email-security-audit-api.p.rapidapi.com',
-      `/audit?domain=${encodeURIComponent(domain)}${selectors ? `&selectors=${encodeURIComponent(selectors)}` : ''}`
-    )
+    callRapidApi('dmarc-spf-dkim-bimi-email-security-audit-api.p.rapidapi.com', `/audit?domain=${encodeURIComponent(domain)}${selectors ? `&selectors=${encodeURIComponent(selectors)}` : ''}`)
 );
 
 // 63. PubMed & Europe PMC Biomedical Literature Search (37M+ Papers)
 server.tool(
   'pubmed_biomedical_search',
-  'Search 37M+ peer-reviewed biomedical & clinical research papers from NIH PubMed and Europe PMC with PMIDs, DOIs, abstracts, citation counts, and open-access flags.',
+  'Search 37M+ peer-reviewed biomedical & clinical research papers from NIH PubMed and Europe PMC with PMIDs, DOIs, abstracts, and citation counts.',
   {
-    q: z.string().default('crispr gene therapy').describe('Biomedical search query, drug, gene, condition, or author'),
-    open_access_only: z.boolean().optional().default(false).describe('Filter to open-access full-text articles only'),
+    q: z.string().default('crispr gene therapy').describe('Biomedical search query'),
+    open_access_only: z.boolean().optional().default(false),
     limit: z.number().int().min(1).max(25).optional().default(10),
   },
   async ({ q, open_access_only, limit }) =>
-    callRapidApi(
-      'pubmed-biomedical-research-abstracts-citations-api.p.rapidapi.com',
-      `/search?q=${encodeURIComponent(q)}&open_access_only=${open_access_only}&limit=${limit}`
-    )
+    callRapidApi('pubmed-biomedical-research-abstracts-citations-api.p.rapidapi.com', `/search?q=${encodeURIComponent(q)}&open_access_only=${open_access_only}&limit=${limit}`)
 );
 
 // 64. PeeringDB Global Data Centers, IXP Peering & Carrier ASN Lookup
 server.tool(
   'peeringdb_asn_datacenter_lookup',
-  'Inspect any cloud, ISP, or telecom Autonomous System Number (ASN) for PeeringDB colocation data centers, connected Internet Exchange Points (IXPs), peering policy, and NOC contacts.',
-  {
-    asn: z.string().default('13335').describe('Autonomous System Number (e.g. 13335 for Cloudflare, 16509 for AWS, 15169 for Google)'),
-  },
-  async ({ asn }) =>
-    callRapidApi(
-      'global-data-centers-ixp-peering-carrier-asn-api.p.rapidapi.com',
-      `/asn?asn=${encodeURIComponent(asn)}`
-    )
+  'Inspect any cloud, ISP, or telecom Autonomous System Number (ASN) for PeeringDB colocation data centers, connected IXPs, peering policy, and NOC contacts.',
+  { asn: z.string().default('13335').describe('Autonomous System Number (e.g. 13335 for Cloudflare)') },
+  async ({ asn }) => callRapidApi('global-data-centers-ixp-peering-carrier-asn-api.p.rapidapi.com', `/asn?asn=${encodeURIComponent(asn)}`)
 );
 
 // 65. US Census Street Geocoder & 11/15-Digit FIPS Census Tract Lookup (HMDA/CRA)
 server.tool(
   'us_census_fips_street_geocode',
   'Geocode a U.S. street address via official U.S. Census Bureau TIGER/Line into coordinates plus State, County, 11-digit Census Tract, and 15-digit Census Block FIPS GEOIDs.',
+  { address: z.string().default('4600 Silver Hill Rd, Washington, DC 20233').describe('Full U.S. street address') },
+  async ({ address }) => callRapidApi('us-census-street-geocoder-fips-tracts-counties-api.p.rapidapi.com', `/geocode?address=${encodeURIComponent(address)}`)
+);
+
+// 66. Federal Reserve NY Fed SOFR, EFFR & SOMA Balance Sheet Reference Rates
+server.tool(
+  'nyfed_sofr_effr_rates',
+  'Fetch latest official NY Fed daily SOFR, 30/90/180-day compounded SOFR Averages & Index, Effective Federal Funds Rate (EFFR) FOMC target band, OBFR, and SOFR-EFFR spread.',
+  {},
+  async () => callRapidApi('federal-reserve-sofr-effr-balance-sheet-rates-api.p.rapidapi.com', '/latest')
+);
+
+// 67. US OpenFEMA Disaster Declarations & ZIP Flood/Hurricane Property Damage
+server.tool(
+  'fema_disaster_zip_damage',
+  'Query official OpenFEMA homeowner flood/hurricane property damage inspections, loss totals, and approved housing payouts by 5-digit U.S. ZIP code.',
   {
-    address: z.string().default('4600 Silver Hill Rd, Washington, DC 20233').describe('Full U.S. street address with city/state or ZIP'),
+    zip_code: z.string().default('33908').describe('5-digit U.S. ZIP code'),
+    limit: z.number().int().min(1).max(40).optional().default(10),
   },
-  async ({ address }) =>
-    callRapidApi(
-      'us-census-street-geocoder-fips-tracts-counties-api.p.rapidapi.com',
-      `/geocode?address=${encodeURIComponent(address)}`
-    )
+  async ({ zip_code, limit }) =>
+    callRapidApi('us-fema-disasters-property-damage-flood-aid-api.p.rapidapi.com', `/housing-assistance?zip_code=${encodeURIComponent(zip_code)}&limit=${limit}`)
+);
+
+// 68. France Company Registry (15M+ SIREN/SIRET, EU VAT, Directors & Financials)
+server.tool(
+  'france_siren_company_kyb',
+  'Verify a French company by 9-digit SIREN or 14-digit SIRET (INSEE SIRENE & RNE): active status, computed FR EU VAT ID, headquarters GPS, directors (dirigeants), and revenue.',
+  { id: z.string().default('775670417').describe('9-digit French SIREN or 14-digit SIRET') },
+  async ({ id }) => callRapidApi('france-company-registry-siren-siret-directors-kyb-api.p.rapidapi.com', `/company?id=${encodeURIComponent(id)}`)
+);
+
+// 69. Norway BRREG Company Registry (Org Number, Solvency, CEO & Board)
+server.tool(
+  'norway_brreg_company_kyb',
+  'Verify a Norwegian company by 9-digit organization number (Brønnøysundregistrene): active solvency status, bankruptcy/liquidation flags, MVA VAT ID, share capital, and NACE code.',
+  { org_number: z.string().default('923609016').describe('9-digit Norwegian organization number') },
+  async ({ org_number }) => callRapidApi('norway-company-registry-org-number-ceo-board-kyb-api.p.rapidapi.com', `/company?org_number=${encodeURIComponent(org_number)}`)
+);
+
+// 70. UK HM Land Registry House Price Index (UKHPI Regional Valuations)
+server.tool(
+  'uk_land_registry_house_prices',
+  'Retrieve official HM Land Registry UK House Price Index (UKHPI) average sold prices in GBP, 12-month appreciation, and Detached/Semi-Detached/Terraced/Flat valuations for any UK city or London borough.',
+  { region: z.string().default('manchester').describe('UK local authority, city, or London borough slug (e.g. manchester, london, city-of-westminster)') },
+  async ({ region }) => callRapidApi('uk-land-registry-house-price-index-valuations-api.p.rapidapi.com', `/region-latest?region=${encodeURIComponent(region)}`)
 );
 
 const transport = new StdioServerTransport();

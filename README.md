@@ -1,13 +1,13 @@
-# Logiover MCP Server — 65 Real-Time Web & Open-Data Tools for Claude, Cursor & Windsurf
+# Logiover MCP Server — 70 Real-Time Web & Open-Data Tools for Claude, Cursor & Windsurf
 
-Give your AI agents sub-second access to 65 edge-cached JSON REST endpoints across Logiover's **78-API RapidAPI Fleet**, **API.market Store (80 Total / 69+ Approved)** & **Zyla API Hub (75 Live Listings)** (free tier on every listing, fair HTTP 200/400/404/503 status codes) with zero headless browser or proxy maintenance.
+Give your AI agents sub-second access to 70 edge-cached JSON REST endpoints across Logiover's **83-API RapidAPI Fleet**, **API.market Store (85 Total / 71+ Approved)** & **Zyla API Hub (75 Live Listings)** (free tier on every listing, fair HTTP 200/400/404/503 status codes) with zero headless browser or proxy maintenance.
 
-- **Free RapidAPI Keys ($0 BASIC Tier on All 78 APIs):** https://rapidapi.com/user/logiover
+- **Free RapidAPI Keys ($0 BASIC Tier on All 83 APIs):** https://rapidapi.com/user/logiover
 - **API.market Storefront (Free Trial + PAYG):** https://api.market/store/logiover
 - **Full OpenAPI Docs & n8n Templates:** https://logiover.com/apis/
 - **Machine-Readable Catalog (`llms.txt`):** https://logiover.com/llms.txt
 
-## Included MCP Tools (65)
+## Included MCP Tools (70)
 
 | Tool | Description | RapidAPI Hub |
 |---|---|---|
@@ -71,10 +71,15 @@ Give your AI agents sub-second access to 65 edge-cached JSON REST endpoints acro
 | `uk_food_hygiene_search` | 600,000+ UK FSA FHRS 0-5 restaurant food hygiene ratings | [Subscribe Free](https://rapidapi.com/logiover/api/uk-food-hygiene-ratings-restaurant-inspection-api) |
 | `eurostat_eu_inflation_gdp` | Official Eurostat EU27/Eurozone HICP inflation, GDP & unemployment | [Subscribe Free](https://rapidapi.com/logiover/api/eu-economic-indicators-hicp-inflation-gdp-stats-api) |
 | `whois_rdap_domain_lookup` | Authoritative IANA/TLD RDAP domain age, registrar & expiry check | [Subscribe Free](https://rapidapi.com/logiover/api/domain-whois-rdap-expiry-registrar-ip-netblock-api) |
-| `email_security_dmarc_spf_dkim_audit` | Full 0-100 DMARC, SPF 10-lookup, DKIM RSA, BIMI & MTA-STS audit | [Subscribe Free](https://rapidapi.com/logiover/api/dmarc-spf-dkim-bimi-email-security-audit-api) |
+| `email_security_dmarc_spf_dkim_audit` | Full 0-100 DMARC, recursive SPF, DKIM RSA, BIMI & MTA-STS audit | [Subscribe Free](https://rapidapi.com/logiover/api/dmarc-spf-dkim-bimi-email-security-audit-api) |
 | `pubmed_biomedical_search` | 37M+ peer-reviewed NIH PubMed & Europe PMC biomedical papers | [Subscribe Free](https://rapidapi.com/logiover/api/pubmed-biomedical-research-abstracts-citations-api) |
 | `peeringdb_asn_datacenter_lookup` | PeeringDB colocation data centers, IXP ports & carrier ASN profile | [Subscribe Free](https://rapidapi.com/logiover/api/global-data-centers-ixp-peering-carrier-asn-api) |
 | `us_census_fips_street_geocode` | Official US Census TIGER/Line street geocoder & 11/15-digit FIPS GEOIDs | [Subscribe Free](https://rapidapi.com/logiover/api/us-census-street-geocoder-fips-tracts-counties-api) |
+| `nyfed_sofr_effr_rates` | Official NY Fed daily SOFR, 30/90/180d SOFR Index, EFFR & SOMA holdings | [Subscribe Free](https://rapidapi.com/logiover/api/federal-reserve-sofr-effr-balance-sheet-rates-api) |
+| `fema_disaster_zip_damage` | OpenFEMA disaster declarations & ZIP flood/hurricane property damage | [Subscribe Free](https://rapidapi.com/logiover/api/us-fema-disasters-property-damage-flood-aid-api) |
+| `france_siren_company_kyb` | France 15M+ SIREN/SIRET, FR EU VAT, directors (dirigeants) & revenue | [Subscribe Free](https://rapidapi.com/logiover/api/france-company-registry-siren-siret-directors-kyb-api) |
+| `norway_brreg_company_kyb` | Norway BRREG 9-digit Org Number, solvency, MVA VAT, CEO & Board KYB | [Subscribe Free](https://rapidapi.com/logiover/api/norway-company-registry-org-number-ceo-board-kyb-api) |
+| `uk_land_registry_house_prices` | Official HM Land Registry UKHPI regional house prices & property types | [Subscribe Free](https://rapidapi.com/logiover/api/uk-land-registry-house-price-index-valuations-api) |
 
 ## Quick Setup (Claude Desktop / Cursor / Windsurf)
 

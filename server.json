@@ -1,8 +1,8 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-10-17/server.schema.json",
   "name": "io.github.logiover/logiover-mcp-server",
-  "description": "65 real-time web, RAG, cybersecurity, biomedical, financial & geospatial JSON API tools for Claude, Cursor & Windsurf.",
-  "version": "1.9.0",
+  "description": "70 real-time web, RAG, central-bank macro, KYB, PropTech, cybersecurity, biomedical & geospatial JSON API tools for Claude, Cursor & Windsurf.",
+  "version": "1.10.0",
   "repository": {
     "url": "https://github.com/logiover/logiover-mcp-server",
     "source": "github"
@@ -12,14 +12,14 @@
     {
       "registryType": "npm",
       "identifier": "@logiover/mcp-server",
-      "version": "1.9.0",
+      "version": "1.10.0",
       "transport": {
         "type": "stdio"
       },
       "environmentVariables": [
         {
           "name": "RAPIDAPI_KEY",
-          "description": "Free or paid RapidAPI key from https://rapidapi.com/user/logiover ($0/mo BASIC plan on all 78 APIs).",
+          "description": "Free or paid RapidAPI key from https://rapidapi.com/user/logiover ($0/mo BASIC plan on all 83 APIs).",
           "isRequired": true,
           "isSecret": true
         }
