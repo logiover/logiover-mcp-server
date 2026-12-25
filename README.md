@@ -1,13 +1,13 @@
-# Logiover MCP Server — 70 Real-Time Web & Open-Data Tools for Claude, Cursor & Windsurf
+# Logiover MCP Server — 75 Real-Time Web & Open-Data Tools for Claude, Cursor & Windsurf
 
-Give your AI agents sub-second access to 70 edge-cached JSON REST endpoints across Logiover's **83-API RapidAPI Fleet**, **API.market Store (85 Total / 71+ Approved)** & **Zyla API Hub (75 Live Listings)** (free tier on every listing, fair HTTP 200/400/404/503 status codes) with zero headless browser or proxy maintenance.
+Give your AI agents sub-second access to 75 edge-cached JSON REST endpoints across Logiover's **88-API RapidAPI Fleet**, **API.market Store (90 Total / 77+ Approved)** & **Zyla API Hub (90 Live Listings)** (free tier on every listing, fair HTTP 200/400/404/503 status codes) with zero headless browser or proxy maintenance.
 
-- **Free RapidAPI Keys ($0 BASIC Tier on All 83 APIs):** https://rapidapi.com/user/logiover
+- **Free RapidAPI Keys ($0 BASIC Tier on All 88 APIs):** https://rapidapi.com/user/logiover
 - **API.market Storefront (Free Trial + PAYG):** https://api.market/store/logiover
 - **Full OpenAPI Docs & n8n Templates:** https://logiover.com/apis/
 - **Machine-Readable Catalog (`llms.txt`):** https://logiover.com/llms.txt
 
-## Included MCP Tools (70)
+## Included MCP Tools (75)
 
 | Tool | Description | RapidAPI Hub |
 |---|---|---|
@@ -80,6 +80,11 @@ Give your AI agents sub-second access to 70 edge-cached JSON REST endpoints acro
 | `france_siren_company_kyb` | France 15M+ SIREN/SIRET, FR EU VAT, directors (dirigeants) & revenue | [Subscribe Free](https://rapidapi.com/logiover/api/france-company-registry-siren-siret-directors-kyb-api) |
 | `norway_brreg_company_kyb` | Norway BRREG 9-digit Org Number, solvency, MVA VAT, CEO & Board KYB | [Subscribe Free](https://rapidapi.com/logiover/api/norway-company-registry-org-number-ceo-board-kyb-api) |
 | `uk_land_registry_house_prices` | Official HM Land Registry UKHPI regional house prices & property types | [Subscribe Free](https://rapidapi.com/logiover/api/uk-land-registry-house-price-index-valuations-api) |
+| `boc_corra_fx_rates` | Official Bank of Canada daily CORRA, Policy Rate, 26 CAD FX rates & CPI | [Subscribe Free](https://rapidapi.com/logiover/api/bank-of-canada-corra-policy-rate-cad-fx-cpi-api) |
+| `ecb_estr_euro_yield_curve` | Official ECB daily Euro Short-Term Rate (€STR), AAA Yield Curve & Euribor | [Subscribe Free](https://rapidapi.com/logiover/api/ecb-euro-short-term-rate-estr-yield-curve-euribor-api) |
+| `solar_pv_rooftop_estimate` | Rooftop solar PV kWh output, 7-day GTI irradiance & 90m DEM elevation | [Subscribe Free](https://rapidapi.com/logiover/api/solar-pv-output-rooftop-irradiance-elevation-api) |
+| `finland_prh_company_kyb` | Finland PRH/YTJ Y-tunnus, FI EU VAT & Prepayment Tax Register KYB | [Subscribe Free](https://rapidapi.com/logiover/api/finland-company-registry-y-tunnus-eu-vat-tax-kyb-api) |
+| `czech_ares_company_kyb` | Czech ARES 8-digit ICO, CZ VAT, Statutory Directors & Insolvency KYB | [Subscribe Free](https://rapidapi.com/logiover/api/czech-company-registry-ares-ico-vat-board-kyb-api) |
 
 ## Quick Setup (Claude Desktop / Cursor / Windsurf)
 

@@ -40,7 +40,7 @@ async function callRapidApi(host: string, pathAndQuery: string, options?: { meth
 
 const server = new McpServer({
   name: 'logiover-mcp-server',
-  version: '1.10.0',
+  version: '1.11.0',
 });
 
 // 1. Web Page to Clean LLM Markdown
@@ -967,6 +967,52 @@ server.tool(
   'Retrieve official HM Land Registry UK House Price Index (UKHPI) average sold prices in GBP, 12-month appreciation, and Detached/Semi-Detached/Terraced/Flat valuations for any UK city or London borough.',
   { region: z.string().default('manchester').describe('UK local authority, city, or London borough slug (e.g. manchester, london, city-of-westminster)') },
   async ({ region }) => callRapidApi('uk-land-registry-house-price-index-valuations-api.p.rapidapi.com', `/region-latest?region=${encodeURIComponent(region)}`)
+);
+
+
+// 71. Bank of Canada CORRA, Policy Rate, CAD FX & CPI Inflation
+server.tool(
+  'boc_corra_fx_rates',
+  'Fetch latest official Bank of Canada daily CORRA overnight repo rate & volume, BoC Target Policy Rate, USD/EUR/GBP/JPY CAD FX rates, and Canadian core CPI.',
+  {},
+  async () => callRapidApi('bank-of-canada-corra-policy-rate-cad-fx-cpi-api.p.rapidapi.com', '/latest')
+);
+
+// 72. ECB Euro Short-Term Rate (ESTR), AAA Euro Yield Curve & Euribor
+server.tool(
+  'ecb_estr_euro_yield_curve',
+  'Query official European Central Bank daily Euro Short-Term Rate (ESTR) fixings, transaction volumes, and reporting bank metrics.',
+  { days: z.number().int().min(1).max(60).optional().default(10).describe('Recent business days to return (1-60)') },
+  async ({ days }) => callRapidApi('ecb-euro-short-term-rate-estr-yield-curve-euribor-api.p.rapidapi.com', `/estr?days=${days}`)
+);
+
+// 73. Rooftop Solar PV kWh Output, Tilted Irradiance & 90m DEM Elevation
+server.tool(
+  'solar_pv_rooftop_estimate',
+  'Estimate annual and 12-month rooftop solar PV kWh electricity output, optimal panel tilt, specific yield (kWh/kWp), financial savings, and CO2 offset for any coordinates.',
+  {
+    lat: z.number().default(37.7749).describe('Site latitude (-66.5 to 66.5)'),
+    lng: z.number().default(-122.4194).describe('Site longitude (-180 to 180)'),
+    capacity_kwp: z.number().optional().default(6.5).describe('Installed DC PV capacity in kWp'),
+  },
+  async ({ lat, lng, capacity_kwp }) =>
+    callRapidApi('solar-pv-output-rooftop-irradiance-elevation-api.p.rapidapi.com', `/pv-estimate?lat=${lat}&lng=${lng}&capacity_kwp=${capacity_kwp}`)
+);
+
+// 74. Finland PRH / YTJ Company Registry (Y-tunnus, FI EU VAT & Prepayment Tax KYB)
+server.tool(
+  'finland_prh_company_kyb',
+  'Verify a Finnish company by Y-tunnus (0112038-9) or FI EU VAT ID (FI01120389) against official PRH/YTJ Open Data: Trade Register, Prepayment Tax Register, VAT status, and NACE.',
+  { business_id: z.string().default('0112038-9').describe('Finnish Y-tunnus (0112038-9) or FI EU VAT ID (FI01120389)') },
+  async ({ business_id }) => callRapidApi('finland-company-registry-y-tunnus-eu-vat-tax-kyb-api.p.rapidapi.com', `/company?business_id=${encodeURIComponent(business_id)}`)
+);
+
+// 75. Czech ARES Company Registry (8-Digit ICO, CZ VAT, Directors & Insolvency KYB)
+server.tool(
+  'czech_ares_company_kyb',
+  'Verify a Czech company by 8-digit ICO or CZ VAT (DIC) against Ministry of Finance ARES v3: active status, CZ-NACE industries, VAT reliability, and Insolvency Register flags.',
+  { ico: z.string().default('00177041').describe('8-digit Czech company ICO (e.g. 00177041 for Skoda Auto)') },
+  async ({ ico }) => callRapidApi('czech-company-registry-ares-ico-vat-board-kyb-api.p.rapidapi.com', `/company?ico=${encodeURIComponent(ico)}`)
 );
 
 const transport = new StdioServerTransport();

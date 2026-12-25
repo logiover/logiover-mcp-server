@@ -1,7 +1,7 @@
 {
   "name": "@logiover/mcp-server",
-  "version": "1.10.0",
-  "description": "Model Context Protocol (MCP) server exposing 70 live edge-cached Logiover REST APIs across RapidAPI (83 public APIs), API.market (71+ approved) & Zyla (85 live APIs: NY Fed SOFR/EFFR, FEMA Flood Damage, France SIREN/SIRET KYB, Norway BRREG KYB, UK Land Registry House Prices, WHOIS/RDAP, DMARC/SPF/DKIM, PubMed, PeeringDB, US Census FIPS, EU VIES VAT, OSV SBOM & more).",
+  "version": "1.11.0",
+  "description": "Model Context Protocol (MCP) server exposing 75 live edge-cached Logiover REST APIs across RapidAPI (88 public APIs), API.market (77+ approved) & Zyla (90 live APIs: ECB ESTR & Euro Yield Curve, Bank of Canada CORRA & CAD FX, Solar PV & Elevation, Finland PRH KYB, Czech ARES KYB, NY Fed SOFR/EFFR, FEMA Disasters, France SIREN KYB, Norway BRREG KYB, UKHPI & more).",
   "type": "module",
   "bin": {
     "logiover-mcp-server": "./dist/index.js"
@@ -35,7 +35,12 @@
     "fema-disasters",
     "france-siren-kyb",
     "norway-brreg",
-    "uk-house-price-index"
+    "uk-house-price-index",
+    "bank-of-canada-corra",
+    "ecb-estr-yield-curve",
+    "solar-pv-irradiance",
+    "finland-prh-kyb",
+    "czech-ares-kyb"
   ],
   "author": "Logiover (https://logiover.com)",
   "license": "MIT",
