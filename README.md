@@ -1,9 +1,12 @@
 # Logiover MCP Server — 75 Real-Time Web & Open-Data Tools for Claude, Cursor & Windsurf
 
-Give your AI agents sub-second access to 75 edge-cached JSON REST endpoints across Logiover's **88-API RapidAPI Fleet**, **API.market Store (90 Total / 77+ Approved)** & **Zyla API Hub (90 Live Listings)** (free tier on every listing, fair HTTP 200/400/404/503 status codes) with zero headless browser or proxy maintenance.
+Give your AI agents sub-second access to 75 edge-cached JSON REST endpoints across Logiover's **88-API RapidAPI Fleet**, **API.market Store (90 Total / 79+ Approved)** & **Zyla API Hub (90 Live Listings)** (free tier on every listing, fair HTTP 200/400/404/503 status codes) with zero headless browser or proxy maintenance.
 
 - **Free RapidAPI Keys ($0 BASIC Tier on All 88 APIs):** https://rapidapi.com/user/logiover
-- **API.market Storefront (Free Trial + PAYG):** https://api.market/store/logiover
+- **API.market Storefront (79+ Approved · Free Trial + PAYG):** https://api.market/store/logiover
+- **1-Click Claude / Cursor MCP Config Generator:** https://logiover.com/tools/mcp-config-generator/
+- **8 Free Browser Developer Tools:** https://logiover.com/tools/
+- **API & Web Scraper Benchmarks (2026):** https://logiover.com/alternatives/
 - **Full OpenAPI Docs & n8n Templates:** https://logiover.com/apis/
 - **Machine-Readable Catalog (`llms.txt`):** https://logiover.com/llms.txt
 
