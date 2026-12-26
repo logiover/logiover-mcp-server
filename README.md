@@ -1,5 +1,7 @@
 # Logiover MCP Server — 75 Real-Time Web & Open-Data Tools for Claude, Cursor & Windsurf
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-logiover-logiover-mcp-server-1b78a75d/badge.svg)](https://www.tensorblock.co/mcp/servers/github-logiover-logiover-mcp-server-1b78a75d)
+
 Give your AI agents sub-second access to 75 edge-cached JSON REST endpoints across Logiover's **88-API RapidAPI Fleet**, **API.market Store (90 Total / 79+ Approved)** & **Zyla API Hub (90 Live Listings)** (free tier on every listing, fair HTTP 200/400/404/503 status codes) with zero headless browser or proxy maintenance.
 
 - **Free RapidAPI Keys ($0 BASIC Tier on All 88 APIs):** https://rapidapi.com/user/logiover
