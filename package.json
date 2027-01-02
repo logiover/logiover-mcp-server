@@ -1,7 +1,7 @@
 {
   "name": "@logiover/mcp-server",
-  "version": "1.11.0",
-  "description": "Model Context Protocol (MCP) server exposing 75 live edge-cached Logiover REST APIs across RapidAPI (88 public APIs), API.market (77+ approved) & Zyla (90 live APIs: ECB ESTR & Euro Yield Curve, Bank of Canada CORRA & CAD FX, Solar PV & Elevation, Finland PRH KYB, Czech ARES KYB, NY Fed SOFR/EFFR, FEMA Disasters, France SIREN KYB, Norway BRREG KYB, UKHPI & more).",
+  "version": "1.12.0",
+  "description": "Model Context Protocol (MCP) server exposing 80 live edge-cached Logiover REST APIs across RapidAPI (93+ public APIs), API.market (85+ approved, 95 total), Zyla (95 live APIs) & Octoparse Data Hub: EU TED Public Tenders, Norges Bank FX/Bonds, World Bank Global Projects, US EPA ESG, Poland KRS KYB, ECB ESTR, Bank of Canada CORRA, Solar PV, Finland PRH, Czech ARES, NY Fed SOFR, France SIREN, Norway BRREG & more.",
   "type": "module",
   "bin": {
     "logiover-mcp-server": "./dist/index.js"
@@ -40,7 +40,12 @@
     "ecb-estr-yield-curve",
     "solar-pv-irradiance",
     "finland-prh-kyb",
-    "czech-ares-kyb"
+    "czech-ares-kyb",
+    "eu-ted-tenders",
+    "norges-bank-fx",
+    "world-bank-projects",
+    "us-epa-envirofacts",
+    "poland-krs-kyb"
   ],
   "author": "Logiover (https://logiover.com)",
   "license": "MIT",

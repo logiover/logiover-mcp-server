@@ -1015,5 +1015,73 @@ server.tool(
   async ({ ico }) => callRapidApi('czech-company-registry-ares-ico-vat-board-kyb-api.p.rapidapi.com', `/company?ico=${encodeURIComponent(ico)}`)
 );
 
+// 76. EU TED Public Procurement Tenders & Contracts (27 EU Member States + EEA)
+server.tool(
+  'eu_ted_public_tenders',
+  'Search official European Union TED public procurement notices across 27 EU member states & EEA by keyword, ISO country (e.g. DEU, FRA, POL), and CPV sector code.',
+  {
+    q: z.string().default('software').describe('Tender keyword (e.g. software, solar, cloud)'),
+    country: z.string().optional().describe('Optional ISO-2 or ISO-3 country code (e.g. DEU, FRA, POL)'),
+    limit: z.number().int().min(1).max(50).optional().default(10),
+  },
+  async ({ q, country, limit }) => {
+    const qs = new URLSearchParams({ q, limit: String(limit) });
+    if (country) qs.set('country', country);
+    return callRapidApi('eu-ted-public-procurement-tenders-contracts-api.p.rapidapi.com', `/search?${qs}`);
+  }
+);
+
+// 77. Norges Bank Policy Rate, 40+ Daily NOK FX & Norwegian Sovereign Bond Yields
+server.tool(
+  'norges_bank_rates_fx',
+  'Retrieve official Norges Bank Key Policy Rate (styringsrente), 3M-10Y Norwegian sovereign bond yields, and 40+ daily NOK foreign exchange rates.',
+  {},
+  async () => callRapidApi('norges-bank-policy-rate-nok-fx-government-bonds-api.p.rapidapi.com', '/latest')
+);
+
+// 78. World Bank Global Projects, IBRD/IDA Loans & International Procurement Tenders
+server.tool(
+  'world_bank_global_tenders',
+  'Search 20,000+ international World Bank procurement tenders across 150+ countries by keyword and optional 2-letter ISO country code.',
+  {
+    q: z.string().default('software').describe('Procurement keyword (e.g. software, solar, hospital)'),
+    country_code: z.string().optional().describe('Optional 2-letter ISO country code (e.g. IN, KE, BR, TR)'),
+    limit: z.number().int().min(1).max(50).optional().default(10),
+  },
+  async ({ q, country_code, limit }) => {
+    const qs = new URLSearchParams({ q, limit: String(limit) });
+    if (country_code) qs.set('country_code', country_code);
+    return callRapidApi('world-bank-projects-loans-global-procurement-tenders-api.p.rapidapi.com', `/tenders?${qs}`);
+  }
+);
+
+// 79. US EPA Environmental Compliance (TRI Toxic Industrial Facilities & SDWIS Water)
+server.tool(
+  'us_epa_tri_facilities',
+  'Search U.S. EPA Toxic Release Inventory (TRI) industrial facilities by 2-letter U.S. state and optional city for property and ESG environmental due diligence.',
+  {
+    state: z.string().default('TX').describe('2-letter U.S. state code (e.g. TX, CA, NY)'),
+    city: z.string().optional().describe('Optional city name (e.g. HOUSTON)'),
+    limit: z.number().int().min(1).max(50).optional().default(10),
+  },
+  async ({ state, city, limit }) => {
+    const qs = new URLSearchParams({ state, limit: String(limit) });
+    if (city) qs.set('city', city);
+    return callRapidApi('us-epa-toxic-releases-water-systems-esg-compliance-api.p.rapidapi.com', `/tri-facilities?${qs}`);
+  }
+);
+
+// 80. Poland KRS Official Company Registry, Board, Capital & Insolvency KYB
+server.tool(
+  'poland_krs_company_kyb',
+  'Verify a Polish company by 1-to-10 digit KRS number against the Ministry of Justice Open KRS API: legal name, NIP, EU PL VAT ID, REGON, share capital, and address.',
+  {
+    krs: z.string().default('0000028860').describe('Polish KRS number (auto-padded to 10 digits, e.g. 0000028860)'),
+    registry: z.enum(['P', 'S']).optional().default('P'),
+  },
+  async ({ krs, registry }) =>
+    callRapidApi('poland-krs-company-registry-board-capital-kyb-api.p.rapidapi.com', `/company?krs=${encodeURIComponent(krs)}&registry=${registry}`)
+);
+
 const transport = new StdioServerTransport();
 await server.connect(transport);
